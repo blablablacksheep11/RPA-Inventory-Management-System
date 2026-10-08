@@ -1,0 +1,6 @@
+{
+  "Name": "inventory_management_system",
+  "ProjectType": "Process",
+  "Description": "RPA Project",
+  "MainFile": "Main.xaml"
+}
