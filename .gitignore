@@ -1,9 +1,8 @@
-
-################################################################################
-# Added by UiPath Studio
-# Prevent caching and local artifacts from being committed
-################################################################################
+# Ignore for uipath studio
 uipath/.local
-################################################################################
-# End of UiPath Studio common ignores
-################################################################################
+
+# Ignore for web applications
+web/node_modules/
+web/.env
+web/dist/
+web/build/
