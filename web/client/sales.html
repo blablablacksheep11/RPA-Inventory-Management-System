@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/output.css">
+</head>
+
+<body class="flex bg-gray-100">
+    <div class="min-h-screen md:w-50 shadow-xl shadow-gray-300 bg-white">
+        <div class="flex justify-center items-center py-5">
+            <div
+                class="w-10 h-10 flex justify-center items-center rounded-xl bg-gray-500 text-2xl text-white font-bold p-0">
+                S
+            </div>
+            <p class="text-2xl font-bold text-gray-700 ml-4">Stocker</p>
+        </div>
+        <div class="flex flex-col justify-center items-center py-5 px-2">
+            <a href=""
+                class="w-full rounded-xl py-3 text-gray-500 text-center hover:bg-gray-100 hover:text-gray-800">Home</a>
+            <a href=""
+                class="w-full rounded-xl py-3 text-gray-500 text-center hover:bg-gray-100 hover:text-gray-800">Sales</a>
+            <a href=""
+                class="w-full rounded-xl py-3 text-gray-500 text-center hover:bg-gray-100 hover:text-gray-800">Returns</a>
+        </div>
+    </div>
+    <div class="flex-1 max-h-screen overflow-y-auto pt-10 pr-10">
+        <div class="flex flex-col w-9/10 ml-auto gap-8">
+            <div class="flex flex-col justify-center gap-2">
+                <p class="text-gray-500 text-xs font-bold font-sans">INVENTORY MANAGEMENT</p>
+                <h1 class="text-4xl font-serif">Place an order</h1>
+                <p class="text-gray-500 text-xs font-semibold font-sans">
+                    Check what's on hand and build an order from available stock.
+                </p>
+            </div>
+            <div class="flex justify-between gap-5">
+                <div
+                    class="w-1/3 flex flex-col justify-center bg-blue-50 border-2 border-blue-100 rounded-xl gap-1.5 p-3">
+                    <p class="text-gray-500 text-sm font-sans">Item in catalogue</p>
+                    <p class="text-gray-500 text-2xl font-sans font-bold">12</p>
+                    <p class="text-gray-500 text-sm font-sans">across all catalogue</p>
+                </div>
+                <div
+                    class="w-1/3 flex flex-col justify-center bg-green-50 border-2 border-green-100 rounded-xl gap-1.5 p-3">
+                    <p class="text-gray-500 text-sm font-sans">Item in catalogue</p>
+                    <p class="text-gray-500 text-2xl font-sans font-bold">12</p>
+                    <p class="text-gray-500 text-sm font-sans">across all catalogue</p>
+                </div>
+                <div
+                    class="w-1/3 flex flex-col justify-center bg-red-50 border-2 border-red-100 rounded-xl gap-1.5 p-3">
+                    <p class="text-gray-500 text-sm font-sans">Item in catalogue</p>
+                    <p class="text-gray-500 text-2xl font-sans font-bold">12</p>
+                    <p class="text-gray-500 text-sm font-sans">across all catalogue</p>
+                </div>
+            </div>
+            <div class="flex gap-8">
+                <div class="flex flex-col justify-center w-3/4 bg-white rounded-xl shadow-xl shadow-gray-300">
+                    <div class="flex flex-col justify-center px-5 py-5 gap-3">
+                        <p class="font-bold font-sans">Inventory catalogue</p>
+                        <div class="w-full flex flex-col gap-3">
+                            <input type="text" class="w-full rounded-xl border-2 border-gray-200 py-1.5 px-3"
+                                placeholder="Search for an item">
+                            <div>
+                                <button
+                                    class="text-gray-500 font-semibold px-4 py-1 hover:bg-gray-100 hover:text-gray-800 rounded-md">All</button>
+                                <button
+                                    class="text-gray-500 font-semibold px-4 py-1 hover:bg-gray-100 hover:text-gray-800 rounded-md">Stationary</button>
+                                <button
+                                    class="text-gray-500 font-semibold px-4 py-1 hover:bg-gray-100 hover:text-gray-800 rounded-md">Electronic</button>
+                                <button
+                                    class="text-gray-500 font-semibold px-4 py-1 hover:bg-gray-100 hover:text-gray-800 rounded-md">Medical</button>
+                                <button
+                                    class="text-gray-500 font-semibold px-4 py-1 hover:bg-gray-100 hover:text-gray-800 rounded-md">Others</button>
+                            </div>
+                        </div>
+                    </div>
+                    <hr class="border-t-0 border-b-2 border-gray-200">
+                    <div>asd</div>
+                </div>
+                <div class="w-1/4 bg-white rounded-xl">
+                    asd
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            fetch('/sales/getInventory')
+                .then(response => response.json())
+                .then(data => {
+                    const items = JSON.parse(data);
+                    console.log(items);
+                })
+                .catch(error => {
+                    console.error('Error fetching inventory:', error);
+                });
+        });
+    </script>
+</body>
+
+</html>
