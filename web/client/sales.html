@@ -26,7 +26,7 @@
                 class="w-full rounded-xl py-3 text-gray-500 text-center hover:bg-gray-100 hover:text-gray-800">Returns</a>
         </div>
     </div>
-    <div class="flex-1 max-h-screen overflow-y-auto pt-10 pr-10">
+    <div class="flex-1 max-h-screen overflow-y-auto pt-10 pb-10 pr-10">
         <div class="flex flex-col w-9/10 ml-auto gap-8">
             <div class="flex flex-col justify-center gap-2">
                 <p class="text-gray-500 text-xs font-bold font-sans">INVENTORY MANAGEMENT</p>
@@ -39,20 +39,20 @@
                 <div
                     class="w-1/3 flex flex-col justify-center bg-blue-50 border-2 border-blue-100 rounded-xl gap-1.5 p-3">
                     <p class="text-gray-500 text-sm font-sans">Item in catalogue</p>
-                    <p class="text-gray-500 text-2xl font-sans font-bold">12</p>
+                    <p class="text-gray-500 text-2xl font-sans font-bold" id="total-item-qty">--</p>
                     <p class="text-gray-500 text-sm font-sans">across all catalogue</p>
                 </div>
                 <div
                     class="w-1/3 flex flex-col justify-center bg-green-50 border-2 border-green-100 rounded-xl gap-1.5 p-3">
-                    <p class="text-gray-500 text-sm font-sans">Item in catalogue</p>
-                    <p class="text-gray-500 text-2xl font-sans font-bold">12</p>
-                    <p class="text-gray-500 text-sm font-sans">across all catalogue</p>
+                    <p class="text-gray-500 text-sm font-sans">Available to order</p>
+                    <p class="text-gray-500 text-2xl font-sans font-bold" id="available-to-order">--</p>
+                    <p class="text-gray-500 text-sm font-sans">currently in stock</p>
                 </div>
                 <div
                     class="w-1/3 flex flex-col justify-center bg-red-50 border-2 border-red-100 rounded-xl gap-1.5 p-3">
-                    <p class="text-gray-500 text-sm font-sans">Item in catalogue</p>
-                    <p class="text-gray-500 text-2xl font-sans font-bold">12</p>
-                    <p class="text-gray-500 text-sm font-sans">across all catalogue</p>
+                    <p class="text-gray-500 text-sm font-sans">Running low</p>
+                    <p class="text-gray-500 text-2xl font-sans font-bold" id="running-low">--</p>
+                    <p class="text-gray-500 text-sm font-sans">5 units or below</p>
                 </div>
             </div>
             <div class="flex gap-8">
@@ -76,11 +76,65 @@
                             </div>
                         </div>
                     </div>
-                    <hr class="border-t-0 border-b-2 border-gray-200">
-                    <div>asd</div>
+                    <div class="flex flex-col justify-center">
+                        <table id="items-table" class="w-full text-left">
+                            <thead class="bg-gray-100">
+                                <tr>
+                                    <th class="text-sm text-gray-500 px-5 py-3">Item</th>
+                                    <th class="text-sm text-gray-500 px-5 py-3">Current Stock</th>
+                                    <th class="text-sm text-gray-500 px-5 py-3">Status</th>
+                                    <th class="text-sm text-gray-500 px-5 py-3"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="items-table-body">
+                                <!-- Inventory items will be populated here -->
+                            </tbody>
+
+                        </table>
+                    </div>
                 </div>
-                <div class="w-1/4 bg-white rounded-xl">
-                    asd
+                <div class="w-1/4 h-fit bg-white rounded-xl shadow-xl shadow-gray-300">
+                    <div class="border-b-2 border-gray-300 flex justify-between items-center py-4 px-5">
+                        <p class="font-bold font-sans">Your order</p>
+                        <p
+                            class="w-8 h-8 flex justify-center items-center bg-blue-100 text-blue-400 font-bold rounded-2xl">
+                            4
+                        </p>
+                    </div>
+                    <div class="min-h-48 border-b-2 border-gray-300 flex flex-col justify-center items-center py-5">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
+                            stroke="grey" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            class="lucide lucide-shopping-cart preview-icon">
+                            <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+                            <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+                            <circle cx="18" cy="20" r="2" />
+                            <circle cx="8" cy="20" r="2" />
+                        </svg>
+                        <p class="text-gray-500 text-sm font-sans mt-3">No items in your order</p>
+                    </div>
+                    <div class="flex flex-col justify-center items-center px-5">
+                        <div
+                            class="w-full flex flex-col justify-center items-center border-b-2 border-gray-300 py-3 gap-2">
+                            <div class="w-full flex justify-between">
+                                <p class="text-gray-500 text-sm font-sans">Items</p>
+                                <p class="text-gray-500 text-sm font-sans">4 units</p>
+                            </div>
+                            <div class="w-full flex justify-between">
+                                <p class="text-gray-500 text-sm font-sans">Total</p>
+                                <p class="text-gray-500 text-sm font-sans">RM120.00</p>
+                            </div>
+                        </div>
+                        <div class="w-full pb-3">
+                            <div
+                                class="w-full flex justify-between items-center text-gray-700 font-bold font-sans py-3">
+                                <p>Estimated total</p>
+                                <p>RM120.00</p>
+                            </div>
+                            <button class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded">
+                                Place order
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -90,9 +144,70 @@
         document.addEventListener("DOMContentLoaded", () => {
             fetch('/sales/getInventory')
                 .then(response => response.json())
-                .then(data => {
-                    const items = JSON.parse(data);
-                    console.log(items);
+                .then(items => {
+                    // Update inventory cards
+                    const totalItemQty = items.length;
+                    const availableToOrder = items.filter(item => item.item_quantity > 0).length;
+                    const runningLow = items.filter(item => item.item_quantity <= 5).length;
+                    document.getElementById('total-item-qty').textContent = totalItemQty;
+                    document.getElementById('available-to-order').textContent = availableToOrder;
+                    document.getElementById('running-low').textContent = runningLow;
+
+                    // Populate the inventory table
+                    const tableBody = document.getElementById('items-table-body');
+                    items.forEach(item => {
+                        // Create new table row
+                        const row = document.createElement('tr');
+
+                        // Create item cell
+                        const nameCell = document.createElement('td');
+                        nameCell.className = "px-5 py-3";
+                        const itemDetailsContainer = document.createElement('div');
+                        const itemName = document.createElement('p');
+                        itemName.className = "text-gray-500 text-sm font-sans";
+                        itemName.textContent = item.item_name;
+                        const itemId = document.createElement('p');
+                        itemId.className = "text-gray-400 text-xs font-sans";
+                        itemId.textContent = `ID: ${item.item_id}`;
+                        itemDetailsContainer.appendChild(itemName);
+                        itemDetailsContainer.appendChild(itemId);
+                        nameCell.appendChild(itemDetailsContainer);
+
+                        // Create quantity cell
+                        const qtyCell = document.createElement('td');
+                        qtyCell.className = "text-gray-500 text-sm font-sans px-5 py-3";
+                        qtyCell.textContent = item.item_quantity;
+
+                        // Create status cell
+                        const statusCell = document.createElement('td');
+                        statusCell.className = "text-gray-500 text-sm font-sans px-5 py-3";
+                        statusCell.textContent = item.item_quantity > 0 ? 'In Stock' : 'Out of Stock';
+
+                        // Create action cell with order button
+                        const actionCell = document.createElement('td');
+                        actionCell.className = "px-5 py-3";
+
+                        const orderBtn = document.createElement('button');
+                        orderBtn.className = "w-8 h-8 flex items-center justify-center border border-gray-300 text-gray-500 rounded-md hover:bg-gray-100 hover:text-gray-800";
+                        orderBtn.textContent = "+";
+
+                        // Optional: Add a click listener cleanly right here!
+                        orderBtn.addEventListener('click', function () {
+                            console.log("Ordering item:", item.item_name);
+                            // Add your order logic here
+                        });
+
+                        actionCell.appendChild(orderBtn);
+
+                        // Append all cells to the row
+                        row.appendChild(nameCell);
+                        row.appendChild(qtyCell);
+                        row.appendChild(statusCell);
+                        row.appendChild(actionCell);
+
+                        // 4. Append the row to your table body
+                        tableBody.appendChild(row);
+                    });
                 })
                 .catch(error => {
                     console.error('Error fetching inventory:', error);
