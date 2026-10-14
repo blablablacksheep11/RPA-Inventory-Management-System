@@ -1,12 +1,20 @@
 import express from 'express';
+import fs from 'fs';
 import path from 'path';
 import client from '../services/sheetdb.js';
+import crypto from 'crypto';
 import { fileURLToPath } from 'url';
 
 const router = express.Router();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+function generateOrderId() {
+    const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
+    const randomBytes = crypto.randomBytes(3).toString('hex');
+    return `ORD-${dateStr}-${randomBytes}`;
+}
 
 router.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../../client/sales.html'));
@@ -28,9 +36,10 @@ router.get('/getInventory', async (req, res) => {
             }) || {};
 
             return {
-                item_id: item.ID,
-                item_name: item.Name,
-                item_quantity: itemQty.Quantity || 0
+                item_id: item['ID'],
+                item_name: item['Name'],
+                item_quantity: itemQty['Quantity'] || 0,
+                item_price: item['Unit Price'] || 0
             };
         });
 
@@ -40,5 +49,52 @@ router.get('/getInventory', async (req, res) => {
         res.status(500).json({ error: 'Internal Server Error' });
     }
 });
+
+// POST to place an order
+router.post('/placeOrder', async (req, res) => {
+    const { items } = req.body;
+
+    const orderId = generateOrderId();
+    const orderDate = new Date().toISOString();
+
+    const orderItems = items.map(item => ({
+        itemID: item.item_id,
+        quantity: item.quantity,
+    }));
+
+    const orderData = {
+        orderId: orderId || `ORD-${Date.now()}`,
+        orderDate: orderDate,
+        items: orderItems,
+        status: 'Pending'
+    };
+
+    try {
+        // Insert order into the orders sheet
+        await client.create(
+            {
+                OrderID: orderId,
+                OrderDate: orderDate,
+                Items: JSON.stringify(orderItems)
+            },
+            "orders"
+        );
+
+        const dirPath = path.join(__dirname, '../../../uipath/orders');
+        console.log(dirPath);
+        // Ensure the directory exists
+        if (!fs.existsSync(dirPath)) {
+            fs.mkdirSync(dirPath, { recursive: true });
+        }
+
+        const filePath = path.join(dirPath, `${orderId}.json`);
+        fs.writeFileSync(filePath, JSON.stringify(orderData, null, 2));
+    } catch (error) {
+        console.error('Error placing order:', error);
+        return res.status(500).json({ error: 'Failed to place order' });
+    }
+
+    res.json({ message: 'Order placed successfully', orderId });
+})
 
 export default router;
