@@ -1,5 +1,6 @@
 # Ignore for uipath studio
 uipath/.local
+uipath/orders
 
 # Ignore for web applications
 web/node_modules/

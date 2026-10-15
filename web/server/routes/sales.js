@@ -75,7 +75,8 @@ router.post('/placeOrder', async (req, res) => {
             {
                 OrderID: orderId,
                 OrderDate: orderDate,
-                Items: JSON.stringify(orderItems)
+                Items: JSON.stringify(orderItems),
+                Status: 'Pending'
             },
             "orders"
         );
