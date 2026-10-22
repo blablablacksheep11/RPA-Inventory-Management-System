@@ -12,7 +12,8 @@
     "UiPath.IntelligentOCR.Activities": "[7.3.1]",
     "UiPath.OCR.Activities": "[4.3.0]",
     "UiPath.PDF.Activities": "[4.3.0]",
-    "UiPath.System.Activities": "[26.8.2]"
+    "UiPath.System.Activities": "[26.8.2]",
+    "UiPath.WebAPI.Activities": "[2.5.2]"
   },
   "webServices": [],
   "entitiesStores": [],
