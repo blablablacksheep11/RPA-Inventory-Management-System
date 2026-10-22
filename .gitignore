@@ -1,10 +1,10 @@
 # Ignore for uipath studio
 uipath/.local
 uipath/orders
+uipath/log.txt
 
 # Ignore for web applications
 web/node_modules/
 web/.env
 web/dist/
 web/build/
-web/.env
