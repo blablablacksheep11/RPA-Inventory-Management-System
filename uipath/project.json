@@ -10,6 +10,7 @@
     "UiPath.GSuite.Activities": "[3.12.10]",
     "UiPath.IntegrationService.Activities": "[1.33.0]",
     "UiPath.IntelligentOCR.Activities": "[7.3.1]",
+    "UiPath.MicrosoftOffice365.Activities": "[3.12.10]",
     "UiPath.OCR.Activities": "[4.3.0]",
     "UiPath.PDF.Activities": "[4.3.0]",
     "UiPath.System.Activities": "[26.8.2]",
