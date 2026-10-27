@@ -89,7 +89,12 @@ router.post('/placeOrder', async (req, res) => {
         }
 
         const filePath = path.join(dirPath, `${orderId}.json`);
-        fs.writeFileSync(filePath, JSON.stringify(orderData, null, 2));
+        const tempPath = path.join(dirPath, `${orderId}.tmp`);
+
+        // Write the order data to a temporary file first, then rename it to the final file name
+        // This ensures that the file is fully written before it is renamed, preventing any issues with partially written files.
+        fs.writeFileSync(tempPath, JSON.stringify(orderData, null, 2));
+        fs.renameSync(tempPath, filePath);
     } catch (error) {
         console.error('Error placing order:', error);
         return res.status(500).json({ error: 'Failed to place order' });
