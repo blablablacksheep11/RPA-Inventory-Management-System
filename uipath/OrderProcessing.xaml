@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="OrderProcessing" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="OrderProcessing_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugade="clr-namespace:UiPath.GSuite.Activities.Drive.Enums;assembly=UiPath.GSuite.Activities" xmlns:ugam="clr-namespace:UiPath.GSuite.Activities.Models;assembly=UiPath.GSuite.Activities" xmlns:ugas="clr-namespace:UiPath.GSuite.Activities.Sheets;assembly=UiPath.GSuite.Activities" xmlns:ugase="clr-namespace:UiPath.GSuite.Activities.Sheets.Enums;assembly=UiPath.GSuite.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:usau="clr-namespace:UiPath.Shared.Activities.Utils;assembly=UiPath.GSuite.Activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+<Activity mc:Ignorable="sap sap2010" x:Class="OrderProcessing" VisualBasic.Settings="{x:Null}" sap2010:WorkflowViewState.IdRef="OrderProcessing_1" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugas="clr-namespace:UiPath.GSuite.Activities.Sheets;assembly=UiPath.GSuite.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <TextExpression.NamespacesForImplementation>
     <sco:Collection x:TypeArguments="x:String">
       <x:String>System.Activities</x:String>
@@ -65,6 +65,8 @@
       <x:String>UiPath.MicrosoftOffice365.Activities</x:String>
       <x:String>GlobalVariablesNamespace</x:String>
       <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.Platform</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -143,18 +145,20 @@
       <AssemblyReference>System.Collections.Immutable</AssemblyReference>
       <AssemblyReference>System.Linq.Parallel</AssemblyReference>
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable1</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
   <sap:WorkflowViewStateService.ViewState>
     <scg:Dictionary x:TypeArguments="x:String, x:Object">
-      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
       <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="OrderProcessing" sap:VirtualizedContainerService.HintSize="717,11320.999999999998" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="OrderProcessing" sap:VirtualizedContainerService.HintSize="1188,10695" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Default="False" Name="orderFound" />
-      <Variable x:TypeArguments="sd:DataTable" Name="dtOrders" />
+      <Variable x:TypeArguments="sd:DataTable" Name="orders" />
       <Variable x:TypeArguments="njl:JObject" Name="jsonObject" />
       <Variable x:TypeArguments="x:String" Name="jsonText" />
       <Variable x:TypeArguments="x:Int32" Default="0" Name="availableQty" />
@@ -165,99 +169,90 @@
       <Variable x:TypeArguments="sd:DataRow" Name="matchedOrderRow" />
       <Variable x:TypeArguments="x:String" Name="cleanupJsonText" />
       <Variable x:TypeArguments="x:String" Name="cleanupOrderID" />
+      <Variable x:TypeArguments="sd:DataTable" Name="inventoryTable" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="jeffrey4900@gmail.com (1)" Action="UseExisting" sap2010:Annotation.AnnotationText="Read the item name from the existing item list" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,1157" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_1" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="jeffrey4900@gmail.com">
-      <ugas:GoogleSheetsApplicationScope.Body>
-        <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
-          <ActivityAction.Argument>
-            <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
-          </ActivityAction.Argument>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,806" sap2010:WorkflowViewState.IdRef="Sequence_3">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="756,2166" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,1615" sap2010:WorkflowViewState.IdRef="Sequence_63">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com (1)" Action="UseExisting" sap2010:Annotation.AnnotationText="Read orders and registered item from google spreadsheet" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,1555" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_1" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+            <ugas:GoogleSheetsApplicationScope.Body>
+              <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,1213" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_2" Text="[String.Format(&quot;[{0}] [INFO] Accessing Google Spreadsheet: orders.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+                  <uga:ReadRange ContinueOnError="{x:Null}" Range="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" DisplayName="Read Range" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,247" sap2010:WorkflowViewState.IdRef="ReadRange_1" IncludeHeaders="True" Result="[orders]" SheetName="orders" />
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_5" Text="[String.Format(&quot;[{0}] [SUCCESS] Successfully retrieved data from sheet: orders&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_3" Text="[String.Format(&quot;[{0}] [INFO] Accessing Google Spreadsheet: inventory_table.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+                  <uga:ReadRange ContinueOnError="{x:Null}" Range="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" DisplayName="Read Range" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,247" sap2010:WorkflowViewState.IdRef="ReadRange_2" IncludeHeaders="True" Result="[inventoryTable]" SheetName="inventory_table" />
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_6" Text="[String.Format(&quot;[{0}] [SUCCESS] Successfully retrieved data from sheet: inventory_table&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+                </Sequence>
+              </ActivityAction>
+            </ugas:GoogleSheetsApplicationScope.Body>
+            <ugas:GoogleSheetsApplicationScope.CredentialID>
+              <InArgument x:TypeArguments="x:String">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ugas:GoogleSheetsApplicationScope.CredentialID>
+            <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+              <InArgument x:TypeArguments="x:String">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ugas:GoogleSheetsApplicationScope.CredentialSecret>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <uga:ReadRangeConnections x:TypeArguments="sd:DataTable" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" ColumnNames="{x:Array Type=x:String}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" RangeInformation="{x:Null}" RangeMetadata="{x:Null}" Spreadsheet="{x:Null}" TemplateBrowserItemFriendlyName="{x:Null}" TemplateBrowserItemId="{x:Null}" AuthScopesInvalid="False" ConnectionId="82bf8c41-6885-4a11-a8fa-7d88552c1409" DisplayName="Read Range" HasHeaders="True" sap:VirtualizedContainerService.HintSize="616,290" sap2010:WorkflowViewState.IdRef="ReadRangeConnections`1_2" ItemSelectionMode="UrlOrId" ManualEntrySpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" Range="orders!A1:D1000" ReadAs="Values" Result="[dtOrders]" UseConnectionService="True" WorkingWithTemplateSpreadsheet="False">
-              <uga:ReadRangeConnections.FileIdBackup>
-                <usau:BackupSlot x:TypeArguments="ugade:EDriveItemMode" x:Name="__ReferenceID0" StoredValue="UrlOrId">
-                  <usau:BackupSlot.BackupValues>
-                    <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
-                      <x:Null />
-                      <x:Null />
-                      <x:Null />
-                    </scg:List>
-                  </usau:BackupSlot.BackupValues>
-                </usau:BackupSlot>
-              </uga:ReadRangeConnections.FileIdBackup>
-              <uga:ReadRangeConnections.Item>
-                <ugam:DriveItemArgument Backup="{x:Reference __ReferenceID0}" BrowserId="{x:Null}" ConnectionDescriptor="{x:Null}" ConnectionKey="{x:Null}" DriveId="{x:Null}" Existing="{x:Null}" FriendlyName="{x:Null}" FullPath="{x:Null}" ParentId="{x:Null}" ParentIdFriendlyName="{x:Null}" RelativePath="{x:Null}" IdOrUrl="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" InputMode="UrlOrId">
-                  <ugam:DriveItemArgument.FullPathHint>
-                    <InArgument x:TypeArguments="x:String">
-                      <Literal x:TypeArguments="x:String" Value="" />
-                    </InArgument>
-                  </ugam:DriveItemArgument.FullPathHint>
-                  <ugam:DriveItemArgument.ParentIdFullPathHint>
-                    <InArgument x:TypeArguments="x:String">
-                      <Literal x:TypeArguments="x:String" Value="" />
-                    </InArgument>
-                  </ugam:DriveItemArgument.ParentIdFullPathHint>
-                </ugam:DriveItemArgument>
-              </uga:ReadRangeConnections.Item>
-            </uga:ReadRangeConnections>
-            <uga:ReadRangeConnections x:TypeArguments="sd:DataTable" BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" ColumnNames="{x:Array Type=x:String}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" RangeInformation="{x:Null}" RangeMetadata="{x:Null}" Spreadsheet="{x:Null}" TemplateBrowserItemFriendlyName="{x:Null}" TemplateBrowserItemId="{x:Null}" AuthScopesInvalid="False" ConnectionId="82bf8c41-6885-4a11-a8fa-7d88552c1409" DisplayName="Read Range" HasHeaders="True" sap:VirtualizedContainerService.HintSize="616,290" sap2010:WorkflowViewState.IdRef="ReadRangeConnections`1_3" ItemSelectionMode="UrlOrId" ManualEntrySpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" Range="inventory_table!A1:C1000" ReadAs="Values" Result="[GlobalVariablesNamespace.GlobalVariables.dtInventory]" UseConnectionService="True" WorkingWithTemplateSpreadsheet="False">
-              <uga:ReadRangeConnections.FileIdBackup>
-                <usau:BackupSlot x:TypeArguments="ugade:EDriveItemMode" x:Name="__ReferenceID1" StoredValue="UrlOrId">
-                  <usau:BackupSlot.BackupValues>
-                    <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
-                      <x:Null />
-                      <x:Null />
-                      <x:Null />
-                    </scg:List>
-                  </usau:BackupSlot.BackupValues>
-                </usau:BackupSlot>
-              </uga:ReadRangeConnections.FileIdBackup>
-              <uga:ReadRangeConnections.Item>
-                <ugam:DriveItemArgument Backup="{x:Reference __ReferenceID1}" BrowserId="{x:Null}" ConnectionDescriptor="{x:Null}" ConnectionKey="{x:Null}" DriveId="{x:Null}" Existing="{x:Null}" FriendlyName="{x:Null}" FullPath="{x:Null}" ParentId="{x:Null}" ParentIdFriendlyName="{x:Null}" RelativePath="{x:Null}" IdOrUrl="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" InputMode="UrlOrId">
-                  <ugam:DriveItemArgument.FullPathHint>
-                    <InArgument x:TypeArguments="x:String">
-                      <Literal x:TypeArguments="x:String" Value="" />
-                    </InArgument>
-                  </ugam:DriveItemArgument.FullPathHint>
-                  <ugam:DriveItemArgument.ParentIdFullPathHint>
-                    <InArgument x:TypeArguments="x:String">
-                      <Literal x:TypeArguments="x:String" Value="" />
-                    </InArgument>
-                  </ugam:DriveItemArgument.ParentIdFullPathHint>
-                </ugam:DriveItemArgument>
-              </uga:ReadRangeConnections.Item>
-            </uga:ReadRangeConnections>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="616,166" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Total inventory products: &quot; + GlobalVariablesNamespace.GlobalVariables.dtInventory.Rows.Count.ToString()]" />
-          </Sequence>
-        </ActivityAction>
-      </ugas:GoogleSheetsApplicationScope.Body>
-      <ugas:GoogleSheetsApplicationScope.CredentialID>
-        <InArgument x:TypeArguments="x:String">
-          <Literal x:TypeArguments="x:String" Value="" />
-        </InArgument>
-      </ugas:GoogleSheetsApplicationScope.CredentialID>
-      <ugas:GoogleSheetsApplicationScope.CredentialSecret>
-        <InArgument x:TypeArguments="x:String">
-          <Literal x:TypeArguments="x:String" Value="" />
-        </InArgument>
-      </ugas:GoogleSheetsApplicationScope.CredentialSecret>
-      <sap:WorkflowViewStateService.ViewState>
-        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
-        </scg:Dictionary>
-      </sap:WorkflowViewStateService.ViewState>
-    </ugas:GoogleSheetsApplicationScope>
-    <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="*.json" Folder="C:\Users\ASUS\Documents\UiPath\RPA-Inventory-Management-System\uipath\orders" sap:VirtualizedContainerService.HintSize="684,8285" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+          </ugas:GoogleSheetsApplicationScope>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718,385" sap2010:WorkflowViewState.IdRef="Sequence_64">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_4" Text="[String.Format(&quot;[{0}] [ERROR] Failed retrieve data from Google Sheets.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,158" sap2010:WorkflowViewState.IdRef="AppendLine_8" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="718,25" sap2010:WorkflowViewState.IdRef="Sequence_65">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <ui:ForEachFileX sap2010:Annotation.AnnotationText="Process each of the order in orders folder" DisplayName="For Each File in Folder" Filter="*.json" Folder="orders" sap:VirtualizedContainerService.HintSize="756,8506" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
       <ui:ForEachFileX.Body>
         <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
           <ActivityAction.Argument1>
@@ -266,544 +261,414 @@
           <ActivityAction.Argument2>
             <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
           </ActivityAction.Argument2>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="630,8103" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="754,8302" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:Boolean" Default="False" Name="itemsMatch" />
-              <Variable x:TypeArguments="njl:JToken" Name="fileItems" />
-              <Variable x:TypeArguments="njl:JToken" Name="sheetItems" />
+              <Variable x:TypeArguments="njl:JToken" Name="pendingOrderItems" />
+              <Variable x:TypeArguments="njl:JArray" Name="sheetOrderItems" />
               <Variable x:TypeArguments="x:Boolean" Default="False" Name="orderPending" />
+              <Variable x:TypeArguments="x:String" Name="orderID2" />
+              <Variable x:TypeArguments="x:String" Name="orderID" />
+              <Variable x:TypeArguments="sd:DataRow" Name="matchedOrder" />
+              <Variable x:TypeArguments="x:Int32" Name="matchedOrderSheetIndex" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:ReadTextFile File="{x:Null}" Content="[jsonText]" DisplayName="Read Text File" FileName="[CurrentFile.FullName]" sap:VirtualizedContainerService.HintSize="596,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1" />
-            <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="596,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[jsonObject]" JsonString="[jsonText]" />
-            <Assign sap:VirtualizedContainerService.HintSize="596,175" sap2010:WorkflowViewState.IdRef="Assign_1">
+            <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="720,167" sap2010:WorkflowViewState.IdRef="AppendLine_7" Text="[String.Format(&quot;[{0}] [INFO] Starting order processing. Order ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), Path.GetFileNameWithoutExtension(CurrentFile.FullName))]" UseDefaultEncoding="False" />
+            <ui:ReadTextFile File="{x:Null}" Content="[jsonText]" DisplayName="Read Text File" FileName="[CurrentFile.FullName]" sap:VirtualizedContainerService.HintSize="720,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_1">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ReadTextFile>
+            <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="720,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[jsonObject]" JsonString="[jsonText]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:DeserializeJson>
+            <Assign sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_1">
               <Assign.To>
-                <OutArgument x:TypeArguments="x:String">[GlobalVariablesNamespace.GlobalVariables.orderID]</OutArgument>
+                <OutArgument x:TypeArguments="x:String">[orderID]</OutArgument>
               </Assign.To>
               <Assign.Value>
                 <InArgument x:TypeArguments="x:String">[jsonObject("orderId").ToString()]</InArgument>
               </Assign.Value>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
             </Assign>
-            <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="596,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Message="[&quot;Order ID: &quot; + GlobalVariablesNamespace.GlobalVariables.orderID]" />
-            <Assign sap:VirtualizedContainerService.HintSize="596,175" sap2010:WorkflowViewState.IdRef="Assign_3">
+            <Assign sap:VirtualizedContainerService.HintSize="720,175" sap2010:WorkflowViewState.IdRef="Assign_27">
               <Assign.To>
-                <OutArgument x:TypeArguments="x:Boolean">[orderFound]</OutArgument>
+                <OutArgument x:TypeArguments="sd:DataRow">[matchedOrder]</OutArgument>
               </Assign.To>
               <Assign.Value>
-                <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
+                <InArgument x:TypeArguments="sd:DataRow">[orders.Rows.Cast(Of System.Data.DataRow)().FirstOrDefault(Function(row) row("OrderID").ToString().Equals(orderID, StringComparison.OrdinalIgnoreCase))]</InArgument>
               </Assign.Value>
             </Assign>
-            <Assign sap:VirtualizedContainerService.HintSize="596,175" sap2010:WorkflowViewState.IdRef="Assign_5">
-              <Assign.To>
-                <OutArgument x:TypeArguments="x:Boolean">[orderPending]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <Assign sap:VirtualizedContainerService.HintSize="596,175" sap2010:WorkflowViewState.IdRef="Assign_7">
-              <Assign.To>
-                <OutArgument x:TypeArguments="x:Boolean">[itemsMatch]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <Assign sap:VirtualizedContainerService.HintSize="596,175" sap2010:WorkflowViewState.IdRef="Assign_22">
-              <Assign.To>
-                <OutArgument x:TypeArguments="sd:DataRow">[matchedOrderRow]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="sd:DataRow">[Nothing]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dtOrders]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="596,2154" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
-              <ui:ForEachRow.Body>
-                <ActivityAction x:TypeArguments="sd:DataRow">
+            <If sap2010:Annotation.AnnotationText="IF the order existing in google spreadsheet AND status is pending, THEN process; ELSE bypass" Condition="[matchedOrder IsNot Nothing AndAlso matchedOrder(&quot;Status&quot;).ToString().Equals(&quot;Pending&quot;, StringComparison.OrdinalIgnoreCase)]" sap:VirtualizedContainerService.HintSize="720,1486" sap2010:WorkflowViewState.IdRef="If_17">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence sap2010:Annotation.AnnotationText="Assign ordering details to variable" DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,524" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_44">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="x:Int32">[matchedOrderSheetIndex]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="x:Int32">[orders.AsEnumerable().ToList().FindIndex(Function(r) r("OrderID").ToString().Trim().Equals(orderID, StringComparison.OrdinalIgnoreCase))]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                  <ui:DeserializeJsonArray DisplayName="Deserialize JSON Array" sap:VirtualizedContainerService.HintSize="452,92" sap2010:WorkflowViewState.IdRef="DeserializeJsonArray_1" JsonArray="[sheetOrderItems]" JsonString="[matchedOrder(&quot;Items&quot;).ToString()]" />
+                  <Assign sap:VirtualizedContainerService.HintSize="452,166" sap2010:WorkflowViewState.IdRef="Assign_36">
+                    <Assign.To>
+                      <OutArgument x:TypeArguments="njl:JToken">[pendingOrderItems]</OutArgument>
+                    </Assign.To>
+                    <Assign.Value>
+                      <InArgument x:TypeArguments="njl:JToken">[jsonObject("items")]</InArgument>
+                    </Assign.Value>
+                  </Assign>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence sap2010:Annotation.AnnotationText="Skip current order, proceed with next order" DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,746" sap2010:WorkflowViewState.IdRef="Sequence_45">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <If Condition="[matchedOrder Is Nothing]" sap:VirtualizedContainerService.HintSize="452,607" sap2010:WorkflowViewState.IdRef="If_25">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_69">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="AppendLine_9" Text="[String.Format(&quot;[{0}] [WARNING] Order ID: {1} skipped due to no matching order record in Google Spreadsheet: orders.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_70">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="AppendLine_10" Text="[String.Format(&quot;[{0}] [WARNING] Order ID: {1} skipped. Completed order.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <ui:Continue sap:VirtualizedContainerService.HintSize="452,48" sap2010:WorkflowViewState.IdRef="Continue_1" />
+                </Sequence>
+              </If.Else>
+            </If>
+            <If sap2010:Annotation.AnnotationText="Compare ordered item between local copy and google spreadsheet&#xA;&#xA;IF ordered item NOT matched, THEN bypass; ELSE proceed to processing" Condition="[Not Newtonsoft.Json.Linq.JToken.DeepEquals(sheetOrderItems, pendingOrderItems)]" sap:VirtualizedContainerService.HintSize="720,515" sap2010:WorkflowViewState.IdRef="If_22">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="Sequence_50">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_11" Text="[String.Format(&quot;[{0}] [WARNING] Order ID: {1} skipped due order item do not match records in Google Spreadsheet: orders.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
+                  <ui:Continue sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Continue_2" />
+                </Sequence>
+              </If.Then>
+            </If>
+            <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="For each of the item ordered, check for availability in google spreadsheet&#xA;&#xA;IF item doesn't exist OR insufficient stock, THEN bypass" DisplayName="For Each orderedItem" sap:VirtualizedContainerService.HintSize="720,3547" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[pendingOrderItems]">
+              <ui:ForEach.Body>
+                <ActivityAction x:TypeArguments="njl:JToken">
                   <ActivityAction.Argument>
-                    <DelegateInArgument x:TypeArguments="sd:DataRow" Name="CurrentRow" />
+                    <DelegateInArgument x:TypeArguments="njl:JToken" Name="orderedItem" />
                   </ActivityAction.Argument>
-                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="558,1972" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="558,3355" sap2010:WorkflowViewState.IdRef="Sequence_55">
+                    <Sequence.Variables>
+                      <Variable x:TypeArguments="sd:DataRow" Name="matchedItem" />
+                    </Sequence.Variables>
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                       </scg:Dictionary>
                     </sap:WorkflowViewStateService.ViewState>
-                    <If Condition="[CurrentRow(&quot;OrderID&quot;).ToString.Trim = GlobalVariablesNamespace.GlobalVariables.orderID.Trim]" sap:VirtualizedContainerService.HintSize="524,1912" sap2010:WorkflowViewState.IdRef="If_2">
+                    <Assign DisplayName="Assign - Extract item ID" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_40">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[itemID]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[orderedItem("itemID").ToString()]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_41">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:Int32">[orderedQty]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(orderedItem("quantity").ToString())]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_42">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="sd:DataRow">[matchedItem]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="sd:DataRow">[inventoryTable.Rows.Cast(Of System.Data.DataRow)().FirstOrDefault(Function(row) row("ItemID").ToString().Equals(itemID, StringComparison.OrdinalIgnoreCase))]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="524,167" sap2010:WorkflowViewState.IdRef="AppendLine_14" Text="[String.Format(&quot;[{0}] [INFO] Checking current stock level. Item ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID)]" UseDefaultEncoding="False" />
+                    <If sap2010:Annotation.AnnotationText="IF sufficent stock, THEN invoke stockout workflow" Condition="[matchedItem IsNot Nothing AndAlso CInt(matchedItem(&quot;Quantity&quot;)) &gt;= orderedQty]" sap:VirtualizedContainerService.HintSize="524,2603" sap2010:WorkflowViewState.IdRef="If_23">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
                       <If.Then>
-                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,1660" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="522,1752" sap2010:WorkflowViewState.IdRef="Sequence_53">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="x:Boolean" Name="successStockOut" />
+                          </Sequence.Variables>
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                          <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_4">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:Boolean">[orderFound]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                          <Assign sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="Assign_23">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="sd:DataRow">[matchedOrderRow]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="sd:DataRow">[CurrentRow]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                          <If Condition="[CurrentRow(&quot;Status&quot;).ToString.Trim.Equals(&quot;Pending&quot;, StringComparison.OrdinalIgnoreCase)]" sap:VirtualizedContainerService.HintSize="488,1250" sap2010:WorkflowViewState.IdRef="If_4">
-                            <If.Then>
-                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,998" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                          <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="488,1037" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                            <TryCatch.Try>
+                              <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="486,486" sap2010:WorkflowViewState.IdRef="Sequence_59">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_6">
-                                  <Assign.To>
-                                    <OutArgument x:TypeArguments="x:Boolean">[orderPending]</OutArgument>
-                                  </Assign.To>
-                                  <Assign.Value>
-                                    <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
-                                  </Assign.Value>
-                                </Assign>
-                                <Assign DisplayName="files titems" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_8">
-                                  <Assign.To>
-                                    <OutArgument x:TypeArguments="njl:JToken">[sheetItems]</OutArgument>
-                                  </Assign.To>
-                                  <Assign.Value>
-                                    <InArgument x:TypeArguments="njl:JToken">[Newtonsoft.Json.Linq.JToken.Parse(CurrentRow("Items").ToString())]</InArgument>
-                                  </Assign.Value>
-                                </Assign>
-                                <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_11">
-                                  <Assign.To>
-                                    <OutArgument x:TypeArguments="njl:JToken">[fileItems]</OutArgument>
-                                  </Assign.To>
-                                  <Assign.Value>
-                                    <InArgument x:TypeArguments="njl:JToken">[jsonObject("items")]</InArgument>
-                                  </Assign.Value>
-                                </Assign>
-                                <If Condition="[Newtonsoft.Json.Linq.JToken.DeepEquals(fileItems, sheetItems)]" sap:VirtualizedContainerService.HintSize="452,413" sap2010:WorkflowViewState.IdRef="If_7">
-                                  <If.Then>
-                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_16">
-                                      <sap:WorkflowViewStateService.ViewState>
-                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                        </scg:Dictionary>
-                                      </sap:WorkflowViewStateService.ViewState>
-                                      <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_10">
-                                        <Assign.To>
-                                          <OutArgument x:TypeArguments="x:Boolean">[itemsMatch]</OutArgument>
-                                        </Assign.To>
-                                        <Assign.Value>
-                                          <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
-                                        </Assign.Value>
-                                      </Assign>
-                                    </Sequence>
-                                  </If.Then>
-                                  <If.Else>
-                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_17">
-                                      <sap:WorkflowViewStateService.ViewState>
-                                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                        </scg:Dictionary>
-                                      </sap:WorkflowViewStateService.ViewState>
-                                    </Sequence>
-                                  </If.Else>
-                                </If>
+                                <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="452,426" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:02">
+                                  <ui:RetryScope.ActivityBody>
+                                    <ActivityAction>
+                                      <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_62">
+                                        <sap:WorkflowViewStateService.ViewState>
+                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                          </scg:Dictionary>
+                                        </sap:WorkflowViewStateService.ViewState>
+                                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="StockOut - Invoke Workflow File (StockOut.xaml)" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="StockOut.xaml">
+                                          <ui:InvokeWorkflowFile.Arguments>
+                                            <OutArgument x:TypeArguments="x:Boolean" x:Key="out_SuccessStockOut">[successStockOut]</OutArgument>
+                                            <InArgument x:TypeArguments="sd:DataTable" x:Key="in_InventoryTable">[inventoryTable]</InArgument>
+                                            <InArgument x:TypeArguments="njl:JToken" x:Key="in_OrderItems">[jsonObject("items")]</InArgument>
+                                            <InArgument x:TypeArguments="x:String" x:Key="in_OrderID">[orderID]</InArgument>
+                                          </ui:InvokeWorkflowFile.Arguments>
+                                        </ui:InvokeWorkflowFile>
+                                      </Sequence>
+                                    </ActivityAction>
+                                  </ui:RetryScope.ActivityBody>
+                                  <ui:RetryScope.Condition>
+                                    <ActivityFunc x:TypeArguments="x:Boolean" />
+                                  </ui:RetryScope.Condition>
+                                </ui:RetryScope>
+                              </Sequence>
+                            </TryCatch.Try>
+                            <TryCatch.Catches>
+                              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+                                <ActivityAction x:TypeArguments="s:Exception">
+                                  <ActivityAction.Argument>
+                                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                  </ActivityAction.Argument>
+                                  <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="486,385" sap2010:WorkflowViewState.IdRef="Sequence_60">
+                                    <sap:WorkflowViewStateService.ViewState>
+                                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                      </scg:Dictionary>
+                                    </sap:WorkflowViewStateService.ViewState>
+                                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="452,167" sap2010:WorkflowViewState.IdRef="AppendLine_15" Text="[String.Format(&quot;[{0}] [ERROR] Stock deduction failed. Item ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID)]" UseDefaultEncoding="False" />
+                                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="452,158" sap2010:WorkflowViewState.IdRef="AppendLine_16" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+                                  </Sequence>
+                                </ActivityAction>
+                              </Catch>
+                            </TryCatch.Catches>
+                            <TryCatch.Finally>
+                              <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Sequence_61">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                              </Sequence>
+                            </TryCatch.Finally>
+                          </TryCatch>
+                          <If Condition="[successStockOut]" sap:VirtualizedContainerService.HintSize="488,655" sap2010:WorkflowViewState.IdRef="If_24">
+                            <If.Then>
+                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_51">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="AppendLine_17" Text="[String.Format(&quot;[{0}] [SUCCESS] Item successfully stocked out. Item ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID)]" UseDefaultEncoding="False" />
                               </Sequence>
                             </If.Then>
                             <If.Else>
-                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,90" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,275" sap2010:WorkflowViewState.IdRef="Sequence_71">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
+                                <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_37" Text="[String.Format(&quot;[{0}] [ERROR] Stock out operation failed. Item ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID)]" UseDefaultEncoding="False" />
+                                <ui:Continue sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="Continue_3" />
                               </Sequence>
                             </If.Else>
                           </If>
                         </Sequence>
                       </If.Then>
                       <If.Else>
-                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,90" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="522,658" sap2010:WorkflowViewState.IdRef="Sequence_72">
                           <sap:WorkflowViewStateService.ViewState>
                             <scg:Dictionary x:TypeArguments="x:String, x:Object">
                               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
-                        </Sequence>
-                      </If.Else>
-                    </If>
-                  </Sequence>
-                </ActivityAction>
-              </ui:ForEachRow.Body>
-            </ui:ForEachRow>
-            <If Condition="[orderFound AndAlso orderPending AndAlso itemsMatch]" sap:VirtualizedContainerService.HintSize="596,4541" sap2010:WorkflowViewState.IdRef="If_3">
-              <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="594,4153" sap2010:WorkflowViewState.IdRef="Sequence_9">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="LogMessage_3" Message="[&quot;ORDER READY FOR PROCESSING: &quot; + GlobalVariablesNamespace.GlobalVariables.orderID]" />
-                  <Assign DisplayName="Assign" sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="Assign_12">
-                    <Assign.To>
-                      <OutArgument x:TypeArguments="x:Boolean">[stockAvailable]</OutArgument>
-                    </Assign.To>
-                    <Assign.Value>
-                      <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
-                    </Assign.Value>
-                  </Assign>
-                  <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each orderedItem" sap:VirtualizedContainerService.HintSize="560,2381" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[jsonObject(&quot;items&quot;)]">
-                    <ui:ForEach.Body>
-                      <ActivityAction x:TypeArguments="njl:JToken">
-                        <ActivityAction.Argument>
-                          <DelegateInArgument x:TypeArguments="njl:JToken" Name="orderedItem" />
-                        </ActivityAction.Argument>
-                        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="558,2250" sap2010:WorkflowViewState.IdRef="Sequence_18">
-                          <sap:WorkflowViewStateService.ViewState>
-                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                            </scg:Dictionary>
-                          </sap:WorkflowViewStateService.ViewState>
-                          <Assign DisplayName="Assign - Extract item ID" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_14">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:String">[itemID]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:String">[orderedItem("itemID").ToString()]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                          <Assign DisplayName="Assign - Extract ordered quantity" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_15">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:Int32">[orderedQty]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(orderedItem("quantity").ToString())]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                          <Assign DisplayName="Assign - Reset itemFound" sap:VirtualizedContainerService.HintSize="524,175" sap2010:WorkflowViewState.IdRef="Assign_16">
-                            <Assign.To>
-                              <OutArgument x:TypeArguments="x:Boolean">[itemFound]</OutArgument>
-                            </Assign.To>
-                            <Assign.Value>
-                              <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-                            </Assign.Value>
-                          </Assign>
-                          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[GlobalVariablesNamespace.GlobalVariables.dtInventory]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="524,1252" sap2010:WorkflowViewState.IdRef="ForEachRow_3">
-                            <ui:ForEachRow.Body>
-                              <ActivityAction x:TypeArguments="sd:DataRow">
-                                <ActivityAction.Argument>
-                                  <DelegateInArgument x:TypeArguments="sd:DataRow" Name="inventoryRow" />
-                                </ActivityAction.Argument>
-                                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="522,1070" sap2010:WorkflowViewState.IdRef="Sequence_19">
-                                  <sap:WorkflowViewStateService.ViewState>
-                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                    </scg:Dictionary>
-                                  </sap:WorkflowViewStateService.ViewState>
-                                  <If Condition="[inventoryRow(&quot;ItemID&quot;).ToString.Trim = itemID.Trim]" DisplayName="If - Item ID matches" sap:VirtualizedContainerService.HintSize="488,1010" sap2010:WorkflowViewState.IdRef="If_8">
-                                    <If.Then>
-                                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,823" sap2010:WorkflowViewState.IdRef="Sequence_20">
-                                        <sap:WorkflowViewStateService.ViewState>
-                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                          </scg:Dictionary>
-                                        </sap:WorkflowViewStateService.ViewState>
-                                        <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_17">
-                                          <Assign.To>
-                                            <OutArgument x:TypeArguments="x:Boolean">[itemFound]</OutArgument>
-                                          </Assign.To>
-                                          <Assign.Value>
-                                            <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
-                                          </Assign.Value>
-                                        </Assign>
-                                        <Assign sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="Assign_18">
-                                          <Assign.To>
-                                            <OutArgument x:TypeArguments="x:Int32">[availableQty]</OutArgument>
-                                          </Assign.To>
-                                          <Assign.Value>
-                                            <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(inventoryRow("Quantity").ToString())]</InArgument>
-                                          </Assign.Value>
-                                        </Assign>
-                                        <If Condition="[availableQty &lt; orderedQty]" sap:VirtualizedContainerService.HintSize="452,413" sap2010:WorkflowViewState.IdRef="If_9">
-                                          <If.Then>
-                                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_21">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                              <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_19">
-                                                <Assign.To>
-                                                  <OutArgument x:TypeArguments="x:Boolean">[stockAvailable]</OutArgument>
-                                                </Assign.To>
-                                                <Assign.Value>
-                                                  <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-                                                </Assign.Value>
-                                              </Assign>
-                                            </Sequence>
-                                          </If.Then>
-                                          <If.Else>
-                                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_22">
-                                              <sap:WorkflowViewStateService.ViewState>
-                                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                                </scg:Dictionary>
-                                              </sap:WorkflowViewStateService.ViewState>
-                                            </Sequence>
-                                          </If.Else>
-                                        </If>
-                                      </Sequence>
-                                    </If.Then>
-                                    <If.Else>
-                                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Sequence_23">
-                                        <sap:WorkflowViewStateService.ViewState>
-                                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                          </scg:Dictionary>
-                                        </sap:WorkflowViewStateService.ViewState>
-                                      </Sequence>
-                                    </If.Else>
-                                  </If>
-                                </Sequence>
-                              </ActivityAction>
-                            </ui:ForEachRow.Body>
-                          </ui:ForEachRow>
-                          <If Condition="[Not itemFound]" sap:VirtualizedContainerService.HintSize="524,413" sap2010:WorkflowViewState.IdRef="If_10">
+                          <If Condition="[matchedItem Is Nothing]" sap:VirtualizedContainerService.HintSize="488,598" sap2010:WorkflowViewState.IdRef="If_26">
                             <If.Then>
-                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_77">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_20">
-                                  <Assign.To>
-                                    <OutArgument x:TypeArguments="x:Boolean">[stockAvailable]</OutArgument>
-                                  </Assign.To>
-                                  <Assign.Value>
-                                    <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
-                                  </Assign.Value>
-                                </Assign>
+                                <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="AppendLine_29" Text="[String.Format(&quot;[{0}] [ERROR] Item do not registered in Google Spreadsheet: inventory_table. Item ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID)]" UseDefaultEncoding="False" />
                               </Sequence>
                             </If.Then>
                             <If.Else>
-                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,218" sap2010:WorkflowViewState.IdRef="Sequence_78">
                                 <sap:WorkflowViewStateService.ViewState>
                                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
+                                <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="AppendLine_30" Text="[String.Format(&quot;[{0}] [ERROR] Insufficient stock in inventory. Item ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID)]" UseDefaultEncoding="False" />
                               </Sequence>
                             </If.Else>
                           </If>
                         </Sequence>
+                      </If.Else>
+                    </If>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ForEach.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ForEach>
+            <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,1598" sap2010:WorkflowViewState.IdRef="TryCatch_5">
+              <TryCatch.Try>
+                <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,982" sap2010:WorkflowViewState.IdRef="Sequence_80">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,922" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_4" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+                    <ugas:GoogleSheetsApplicationScope.Body>
+                      <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,611" sap2010:WorkflowViewState.IdRef="Sequence_79">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_33" Text="[String.Format(&quot;[{0}] [INFO] Updating order status in Google Spreadsheet: orders. Order ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
+                          <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;D&quot; + (matchedOrderSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_3" IsInsideBatchUpdateScope="False" SheetName="orders" Value="Completed" />
+                          <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_34" Text="[String.Format(&quot;[{0}] [SUCCESS] Order status updated in Google Spreadsheet: orders. Order ID: {1}. Status: Completed&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
+                        </Sequence>
                       </ActivityAction>
-                    </ui:ForEach.Body>
-                  </ui:ForEach>
-                  <If Condition="[stockAvailable]" sap:VirtualizedContainerService.HintSize="560,1362" sap2010:WorkflowViewState.IdRef="If_11">
-                    <If.Then>
-                      <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,1175" sap2010:WorkflowViewState.IdRef="Sequence_26">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_6" Message="[&quot;STOCK AVAILABLE FOR ORDER: &quot; + GlobalVariablesNamespace.GlobalVariables.orderID]" />
-                        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="StockOut - Invoke Workflow File (StockOut.xaml)" sap:VirtualizedContainerService.HintSize="452,177" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="StockOut.xaml">
-                          <ui:InvokeWorkflowFile.Arguments>
-                            <OutArgument x:TypeArguments="x:Boolean" x:Key="out_StockSuccess">[stockSuccess]</OutArgument>
-                            <InArgument x:TypeArguments="sd:DataTable" x:Key="in_dtInventory">[dtInventory]</InArgument>
-                            <InArgument x:TypeArguments="njl:JToken" x:Key="in_OrderItems">[jsonObject("items")]</InArgument>
-                            <InArgument x:TypeArguments="x:String" x:Key="in_OrderID">[orderID]</InArgument>
-                          </ui:InvokeWorkflowFile.Arguments>
-                        </ui:InvokeWorkflowFile>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="452,175" sap2010:WorkflowViewState.IdRef="LogMessage_8" Level="Info" Message="[&quot;StockOut returned success: &quot; + stockSuccess.ToString()]" />
-                        <If Condition="[stockSuccess]" sap:VirtualizedContainerService.HintSize="452,588" sap2010:WorkflowViewState.IdRef="If_12">
-                          <If.Then>
-                            <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,401" sap2010:WorkflowViewState.IdRef="Sequence_28">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,175" sap2010:WorkflowViewState.IdRef="LogMessage_9" Message="[&quot;INVENTORY READY TO UPDATE: &quot; + orderID]" />
-                              <Assign sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="Assign_21">
-                                <Assign.To>
-                                  <OutArgument x:TypeArguments="x:Object">[matchedOrderRow("Status")]</OutArgument>
-                                </Assign.To>
-                                <Assign.Value>
-                                  <InArgument x:TypeArguments="x:Object">["Complete"]</InArgument>
-                                </Assign.Value>
-                              </Assign>
-                            </Sequence>
-                          </If.Then>
-                          <If.Else>
-                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_29">
-                              <sap:WorkflowViewStateService.ViewState>
-                                <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                                </scg:Dictionary>
-                              </sap:WorkflowViewStateService.ViewState>
-                            </Sequence>
-                          </If.Else>
-                        </If>
-                      </Sequence>
-                    </If.Then>
-                    <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Sequence_27">
-                        <sap:WorkflowViewStateService.ViewState>
-                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
-                          </scg:Dictionary>
-                        </sap:WorkflowViewStateService.ViewState>
-                        <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_7" Message="[&quot;INSUFFICIENT OR MISSING STOCK: &quot; + GlobalVariablesNamespace.GlobalVariables.orderID]" />
-                      </Sequence>
-                    </If.Else>
-                  </If>
+                    </ugas:GoogleSheetsApplicationScope.Body>
+                    <ugas:GoogleSheetsApplicationScope.CredentialID>
+                      <InArgument x:TypeArguments="x:String">
+                        <Literal x:TypeArguments="x:String" Value="" />
+                      </InArgument>
+                    </ugas:GoogleSheetsApplicationScope.CredentialID>
+                    <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                      <InArgument x:TypeArguments="x:String">
+                        <Literal x:TypeArguments="x:String" Value="" />
+                      </InArgument>
+                    </ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                  </ugas:GoogleSheetsApplicationScope>
                 </Sequence>
-              </If.Then>
-              <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="594,226" sap2010:WorkflowViewState.IdRef="Sequence_11">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="560,166" sap2010:WorkflowViewState.IdRef="LogMessage_4" Message="[&quot;ORDER NOT READY: &quot; + GlobalVariablesNamespace.GlobalVariables.orderID]" />
-                </Sequence>
-              </If.Else>
-            </If>
-          </Sequence>
-        </ActivityAction>
-      </ui:ForEachFileX.Body>
-    </ui:ForEachFileX>
-    <uga:WriteRangeConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" Spreadsheet="{x:Null}" TemplateBrowserItemFriendlyName="{x:Null}" TemplateBrowserItemId="{x:Null}" AuthScopesInvalid="False" ConnectionId="82bf8c41-6885-4a11-a8fa-7d88552c1409" DisplayName="inventory_table" sap:VirtualizedContainerService.HintSize="684,394" sap2010:WorkflowViewState.IdRef="WriteRangeConnections_1" IncludeHeaders="True" ItemSelectionMode="UrlOrId" ManualEntrySpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" Range="inventory_table!A1:C11" RowPosition="0" Source="[dtInventory]" UseConnectionService="True" WorkingWithTemplateSpreadsheet="False" WriteMode="Overwrite">
-      <uga:WriteRangeConnections.FileIdBackup>
-        <usau:BackupSlot x:TypeArguments="ugade:EDriveItemMode" x:Name="__ReferenceID2" StoredValue="UrlOrId">
-          <usau:BackupSlot.BackupValues>
-            <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
-              <x:Null />
-              <x:Null />
-              <x:Null />
-            </scg:List>
-          </usau:BackupSlot.BackupValues>
-        </usau:BackupSlot>
-      </uga:WriteRangeConnections.FileIdBackup>
-      <uga:WriteRangeConnections.Item>
-        <ugam:DriveItemArgument Backup="{x:Reference __ReferenceID2}" BrowserId="{x:Null}" ConnectionDescriptor="{x:Null}" ConnectionKey="{x:Null}" DriveId="{x:Null}" Existing="{x:Null}" FriendlyName="{x:Null}" FullPath="{x:Null}" ParentId="{x:Null}" ParentIdFriendlyName="{x:Null}" RelativePath="{x:Null}" IdOrUrl="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" InputMode="UrlOrId">
-          <ugam:DriveItemArgument.FullPathHint>
-            <InArgument x:TypeArguments="x:String">
-              <Literal x:TypeArguments="x:String" Value="" />
-            </InArgument>
-          </ugam:DriveItemArgument.FullPathHint>
-          <ugam:DriveItemArgument.ParentIdFullPathHint>
-            <InArgument x:TypeArguments="x:String">
-              <Literal x:TypeArguments="x:String" Value="" />
-            </InArgument>
-          </ugam:DriveItemArgument.ParentIdFullPathHint>
-        </ugam:DriveItemArgument>
-      </uga:WriteRangeConnections.Item>
-      <uga:WriteRangeConnections.RangeWriteModeBackup>
-        <usau:BackupSlot x:TypeArguments="ugase:RangeWriteMode" StoredValue="Overwrite">
-          <usau:BackupSlot.BackupValues>
-            <scg:Dictionary x:TypeArguments="ugase:RangeWriteMode, scg:List(x:Object)" />
-          </usau:BackupSlot.BackupValues>
-        </usau:BackupSlot>
-      </uga:WriteRangeConnections.RangeWriteModeBackup>
-    </uga:WriteRangeConnections>
-    <uga:WriteRangeConnections BrowserItemFriendlyName="{x:Null}" BrowserItemId="{x:Null}" ConnectionAccountName="{x:Null}" ContinueOnError="{x:Null}" Spreadsheet="{x:Null}" TemplateBrowserItemFriendlyName="{x:Null}" TemplateBrowserItemId="{x:Null}" AuthScopesInvalid="False" ConnectionId="82bf8c41-6885-4a11-a8fa-7d88552c1409" DisplayName="orders" sap:VirtualizedContainerService.HintSize="684,394" sap2010:WorkflowViewState.IdRef="WriteRangeConnections_2" IncludeHeaders="True" ItemSelectionMode="UrlOrId" ManualEntrySpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" Range="orders!A1:D8" RowPosition="0" Source="[dtOrders]" UseConnectionService="True" WorkingWithTemplateSpreadsheet="False" WriteMode="Overwrite">
-      <uga:WriteRangeConnections.FileIdBackup>
-        <usau:BackupSlot x:TypeArguments="ugade:EDriveItemMode" x:Name="__ReferenceID3" StoredValue="UrlOrId">
-          <usau:BackupSlot.BackupValues>
-            <scg:List x:TypeArguments="x:Object" x:Key="Browse" Capacity="3">
-              <x:Null />
-              <x:Null />
-              <x:Null />
-            </scg:List>
-          </usau:BackupSlot.BackupValues>
-        </usau:BackupSlot>
-      </uga:WriteRangeConnections.FileIdBackup>
-      <uga:WriteRangeConnections.Item>
-        <ugam:DriveItemArgument Backup="{x:Reference __ReferenceID3}" BrowserId="{x:Null}" ConnectionDescriptor="{x:Null}" ConnectionKey="{x:Null}" DriveId="{x:Null}" Existing="{x:Null}" FriendlyName="{x:Null}" FullPath="{x:Null}" ParentId="{x:Null}" ParentIdFriendlyName="{x:Null}" RelativePath="{x:Null}" IdOrUrl="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" InputMode="UrlOrId">
-          <ugam:DriveItemArgument.FullPathHint>
-            <InArgument x:TypeArguments="x:String">
-              <Literal x:TypeArguments="x:String" Value="" />
-            </InArgument>
-          </ugam:DriveItemArgument.FullPathHint>
-          <ugam:DriveItemArgument.ParentIdFullPathHint>
-            <InArgument x:TypeArguments="x:String">
-              <Literal x:TypeArguments="x:String" Value="" />
-            </InArgument>
-          </ugam:DriveItemArgument.ParentIdFullPathHint>
-        </ugam:DriveItemArgument>
-      </uga:WriteRangeConnections.Item>
-      <uga:WriteRangeConnections.RangeWriteModeBackup>
-        <usau:BackupSlot x:TypeArguments="ugase:RangeWriteMode" StoredValue="Overwrite">
-          <usau:BackupSlot.BackupValues>
-            <scg:Dictionary x:TypeArguments="ugase:RangeWriteMode, scg:List(x:Object)" />
-          </usau:BackupSlot.BackupValues>
-        </usau:BackupSlot>
-      </uga:WriteRangeConnections.RangeWriteModeBackup>
-    </uga:WriteRangeConnections>
-    <ui:ForEachFileX DisplayName="File deletion" Filter="*.json" Folder="C:\Users\ASUS\Documents\UiPath\RPA-Inventory-Management-System\uipath\orders" sap:VirtualizedContainerService.HintSize="684,1068" sap2010:WorkflowViewState.IdRef="ForEachFileX_4" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
-      <ui:ForEachFileX.Body>
-        <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
-          <ActivityAction.Argument1>
-            <DelegateInArgument x:TypeArguments="si:FileInfo" Name="processedFile" />
-          </ActivityAction.Argument1>
-          <ActivityAction.Argument2>
-            <DelegateInArgument x:TypeArguments="x:Int32" Name="CurrentIndex" />
-          </ActivityAction.Argument2>
-          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="492,895" sap2010:WorkflowViewState.IdRef="Sequence_30">
-            <sap:WorkflowViewStateService.ViewState>
-              <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-              </scg:Dictionary>
-            </sap:WorkflowViewStateService.ViewState>
-            <ui:ReadTextFile File="{x:Null}" Content="[cleanupJsonText]" DisplayName="Read Text File" FileName="[processedFile.FullName]" sap:VirtualizedContainerService.HintSize="458,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_2" />
-            <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="458,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_2" JsonObject="[GlobalVariablesNamespace.GlobalVariables.cleanupJsonObject]" JsonString="[cleanupJsonText]" />
-            <Assign sap:VirtualizedContainerService.HintSize="458,175" sap2010:WorkflowViewState.IdRef="Assign_25">
-              <Assign.To>
-                <OutArgument x:TypeArguments="x:String">[cleanupOrderID]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="x:String">[cleanupJsonObject("orderId").ToString()]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <If Condition="[dtOrders.AsEnumerable().Any(Function(r) r(&quot;OrderID&quot;).ToString().Trim() = cleanupOrderID.Trim() AndAlso r(&quot;Status&quot;).ToString().Trim() = &quot;Complete&quot;)]" DisplayName="checks whether the JSON file's Order ID has a Complete status in dtOrders" sap:VirtualizedContainerService.HintSize="458,362" sap2010:WorkflowViewState.IdRef="If_13">
-              <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="456,175" sap2010:WorkflowViewState.IdRef="Sequence_31">
-                  <sap:WorkflowViewStateService.ViewState>
-                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
-                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
-                    </scg:Dictionary>
-                  </sap:WorkflowViewStateService.ViewState>
-                  <ui:DeleteFileX DisplayName="Delete File" sap:VirtualizedContainerService.HintSize="422,115" sap2010:WorkflowViewState.IdRef="DeleteFileX_1" Path="[processedFile.FullName]" />
-                </Sequence>
-              </If.Then>
-              <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="456,25" sap2010:WorkflowViewState.IdRef="Sequence_32">
+              </TryCatch.Try>
+              <TryCatch.Catches>
+                <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_6">
+                  <ActivityAction x:TypeArguments="s:Exception">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718,385" sap2010:WorkflowViewState.IdRef="Sequence_81">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_35" Text="[String.Format(&quot;[{0}] [ERROR] Failed to update order status Google Spreadsheet: orders. Order ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
+                      <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,158" sap2010:WorkflowViewState.IdRef="AppendLine_36" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+                    </Sequence>
+                  </ActivityAction>
+                </Catch>
+              </TryCatch.Catches>
+              <TryCatch.Finally>
+                <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="718,90" sap2010:WorkflowViewState.IdRef="Sequence_82">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">False</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                 </Sequence>
-              </If.Else>
-            </If>
+              </TryCatch.Finally>
+            </TryCatch>
+            <ui:Delete ContinueOnError="{x:Null}" Path="{x:Null}" DisplayName="Delete File or Folder" sap:VirtualizedContainerService.HintSize="720,123" sap2010:WorkflowViewState.IdRef="Delete_1" ResourceFile="[LocalResource.FromPath(CurrentFile.FullName)]" />
+            <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="720,158" sap2010:WorkflowViewState.IdRef="AppendLine_32" Text="[String.Format(&quot;[{0}] [SUCCESS] Order processing completed. Order ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
           </Sequence>
         </ActivityAction>
       </ui:ForEachFileX.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
     </ui:ForEachFileX>
   </Sequence>
 </Activity>

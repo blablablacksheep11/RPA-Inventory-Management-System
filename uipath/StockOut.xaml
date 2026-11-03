@@ -1,7 +1,7 @@
 <Activity mc:Ignorable="sap sap2010" x:Class="StockOut" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
-    <x:Property Name="out_StockSuccess" Type="OutArgument(x:Boolean)" />
-    <x:Property Name="in_dtInventory" Type="InArgument(sd:DataTable)" />
+    <x:Property Name="out_SuccessStockOut" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="in_InventoryTable" Type="InArgument(sd:DataTable)" />
     <x:Property Name="in_OrderItems" Type="InArgument(njl:JToken)" />
     <x:Property Name="in_OrderID" Type="InArgument(x:String)" />
   </x:Members>
@@ -108,7 +108,7 @@
       <AssemblyReference>System.Linq.Queryable</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="StockOut" sap:VirtualizedContainerService.HintSize="717,5579" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="StockOut" sap:VirtualizedContainerService.HintSize="1188,5579" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Default="0" Name="totalRequestedQty" />
       <Variable x:TypeArguments="x:Boolean" Default="True" Name="allStockValid" />
@@ -125,7 +125,7 @@
     </sap:WorkflowViewStateService.ViewState>
     <Assign sap:VirtualizedContainerService.HintSize="560,175" sap2010:WorkflowViewState.IdRef="Assign_1">
       <Assign.To>
-        <OutArgument x:TypeArguments="x:Boolean">[out_StockSuccess]</OutArgument>
+        <OutArgument x:TypeArguments="x:Boolean">[out_SuccessStockOut]</OutArgument>
       </Assign.To>
       <Assign.Value>
         <InArgument x:TypeArguments="x:Boolean">False</InArgument>
@@ -187,7 +187,7 @@
                 <InArgument x:TypeArguments="x:Boolean">[False]</InArgument>
               </Assign.Value>
             </Assign>
-            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_dtInventory]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="524,1602" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
+            <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_InventoryTable]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="524,1602" sap2010:WorkflowViewState.IdRef="ForEachRow_1">
               <ui:ForEachRow.Body>
                 <ActivityAction x:TypeArguments="sd:DataRow">
                   <ActivityAction.Argument>
@@ -345,7 +345,7 @@
                       <InArgument x:TypeArguments="x:Int32">[Convert.ToInt32(deductItem("quantity").ToString())]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_dtInventory]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="488,821" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
+                  <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[in_InventoryTable]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="488,821" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
                     <ui:ForEachRow.Body>
                       <ActivityAction x:TypeArguments="sd:DataRow">
                         <ActivityAction.Argument>
@@ -396,7 +396,7 @@
           </ui:ForEach>
           <Assign sap:VirtualizedContainerService.HintSize="524,166" sap2010:WorkflowViewState.IdRef="Assign_15">
             <Assign.To>
-              <OutArgument x:TypeArguments="x:Boolean">[out_StockSuccess]</OutArgument>
+              <OutArgument x:TypeArguments="x:Boolean">[out_SuccessStockOut]</OutArgument>
             </Assign.To>
             <Assign.Value>
               <InArgument x:TypeArguments="x:Boolean">[True]</InArgument>
