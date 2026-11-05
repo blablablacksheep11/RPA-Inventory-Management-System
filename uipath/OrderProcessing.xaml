@@ -157,18 +157,9 @@
   </sap:WorkflowViewStateService.ViewState>
   <Sequence DisplayName="OrderProcessing" sap:VirtualizedContainerService.HintSize="1222,8103" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:Boolean" Default="False" Name="orderFound" />
       <Variable x:TypeArguments="sd:DataTable" Name="orders" />
       <Variable x:TypeArguments="njl:JObject" Name="jsonObject" />
       <Variable x:TypeArguments="x:String" Name="jsonText" />
-      <Variable x:TypeArguments="x:Int32" Default="0" Name="availableQty" />
-      <Variable x:TypeArguments="x:Int32" Default="0" Name="orderedQty" />
-      <Variable x:TypeArguments="x:String" Name="itemID" />
-      <Variable x:TypeArguments="x:Boolean" Default="[False]" Name="itemFound" />
-      <Variable x:TypeArguments="x:Boolean" Default="False" Name="stockAvailable" />
-      <Variable x:TypeArguments="sd:DataRow" Name="matchedOrderRow" />
-      <Variable x:TypeArguments="x:String" Name="cleanupJsonText" />
-      <Variable x:TypeArguments="x:String" Name="cleanupOrderID" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -259,15 +250,11 @@
           </ActivityAction.Argument2>
           <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="754,6291" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
-              <Variable x:TypeArguments="x:Boolean" Default="False" Name="itemsMatch" />
               <Variable x:TypeArguments="njl:JToken" Name="pendingOrderItems" />
               <Variable x:TypeArguments="njl:JArray" Name="sheetOrderItems" />
-              <Variable x:TypeArguments="x:Boolean" Default="False" Name="orderPending" />
-              <Variable x:TypeArguments="x:String" Name="orderID2" />
               <Variable x:TypeArguments="x:String" Name="orderID" />
               <Variable x:TypeArguments="sd:DataRow" Name="matchedOrder" />
               <Variable x:TypeArguments="x:Int32" Name="matchedOrderSheetIndex" />
-              <Variable x:TypeArguments="njl:JArray" Name="validOrderItems" />
               <Variable x:TypeArguments="x:Boolean" Name="successStockOut" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
@@ -426,7 +413,6 @@
                             <ui:InvokeWorkflowFile.Arguments>
                               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_SuccessStockOut">[successStockOut]</OutArgument>
                               <InArgument x:TypeArguments="njl:JToken" x:Key="in_PendingOrderItems">[pendingOrderItems]</InArgument>
-                              <InArgument x:TypeArguments="x:String" x:Key="in_OrderID">[orderID]</InArgument>
                             </ui:InvokeWorkflowFile.Arguments>
                           </ui:InvokeWorkflowFile>
                         </Sequence>

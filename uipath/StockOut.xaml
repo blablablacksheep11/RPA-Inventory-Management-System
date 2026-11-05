@@ -2,7 +2,6 @@
   <x:Members>
     <x:Property Name="out_SuccessStockOut" Type="OutArgument(x:Boolean)" />
     <x:Property Name="in_PendingOrderItems" Type="InArgument(njl:JToken)" />
-    <x:Property Name="in_OrderID" Type="InArgument(x:String)" />
   </x:Members>
   <VisualBasic.Settings>
     <x:Null />
@@ -132,13 +131,8 @@
       <AssemblyReference>UiPath.GSuite</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="StockOut" sap:VirtualizedContainerService.HintSize="1222,4776" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="StockOut" sap:VirtualizedContainerService.HintSize="1222,4943" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
-      <Variable x:TypeArguments="x:Int32" Default="0" Name="totalRequestedQty" />
-      <Variable x:TypeArguments="x:Boolean" Default="True" Name="allStockValid" />
-      <Variable x:TypeArguments="x:Boolean" Default="False" Name="itemFound" />
-      <Variable x:TypeArguments="x:Int32" Default="0" Name="remainingQty" />
-      <Variable x:TypeArguments="x:Int32" Default="0" Name="availableQty" />
       <Variable x:TypeArguments="x:Int32" Default="0" Name="orderedQty" />
       <Variable x:TypeArguments="x:String" Name="itemID" />
       <Variable x:TypeArguments="sd:DataTable" Name="inventoryTable" />
@@ -221,13 +215,13 @@
         </Sequence>
       </TryCatch.Finally>
     </TryCatch>
-    <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each orderItem" sap:VirtualizedContainerService.HintSize="792,3002" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[CType(in_PendingOrderItems, Newtonsoft.Json.Linq.JArray)]">
+    <ui:ForEach x:TypeArguments="njl:JToken" CurrentIndex="{x:Null}" DisplayName="For Each orderItem" sap:VirtualizedContainerService.HintSize="792,3169" sap2010:WorkflowViewState.IdRef="ForEach`1_1" Values="[CType(in_PendingOrderItems, Newtonsoft.Json.Linq.JArray)]">
       <ui:ForEach.Body>
         <ActivityAction x:TypeArguments="njl:JToken">
           <ActivityAction.Argument>
             <DelegateInArgument x:TypeArguments="njl:JToken" Name="orderItem" />
           </ActivityAction.Argument>
-          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="790,2871" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="790,3038" sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="sd:DataRow" Name="matchedItem" />
             </Sequence.Variables>
@@ -260,7 +254,7 @@
                 <InArgument x:TypeArguments="sd:DataRow">[inventoryTable.Rows.Cast(Of System.Data.DataRow)().FirstOrDefault(Function(row) row("ItemID").ToString().Equals(itemID, StringComparison.OrdinalIgnoreCase))]</InArgument>
               </Assign.Value>
             </Assign>
-            <If Condition="[matchedItem IsNot Nothing AndAlso Convert.ToInt32(matchedItem(&quot;Quantity&quot;)) &gt;= orderedQty]" sap:VirtualizedContainerService.HintSize="756,2286" sap2010:WorkflowViewState.IdRef="If_3">
+            <If Condition="[matchedItem IsNot Nothing AndAlso Convert.ToInt32(matchedItem(&quot;Quantity&quot;)) &gt;= orderedQty]" sap:VirtualizedContainerService.HintSize="756,2453" sap2010:WorkflowViewState.IdRef="If_3">
               <If.Then>
                 <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="754,2016" sap2010:WorkflowViewState.IdRef="Sequence_7">
                   <Sequence.Variables>
@@ -302,7 +296,7 @@
                                 <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_5" Text="[String.Format(&quot;[{0}] [SUCCESS] Deducting item from inventory. Item ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID)]" UseDefaultEncoding="False" />
                                 <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;B&quot; + (matchedItemSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_1" IsInsideBatchUpdateScope="False" SheetName="inventory_table" Value="[(Convert.ToInt32(matchedItem(&quot;Quantity&quot;)) - orderedQty).ToString()]" />
                                 <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;C&quot; + (matchedItemSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_2" IsInsideBatchUpdateScope="False" SheetName="inventory_table" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
-                                <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_6" Text="[String.Format(&quot;[{0}] [SUCCESS] Item successfully deducted from inventory. Item ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID)]" UseDefaultEncoding="False" />
+                                <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_6" Text="[String.Format(&quot;[{0}] [SUCCESS] Item successfully deducted from inventory. Item ID: {1} | Original stock in hand: {2} | Deducted quantity: {3}, New stock in hand: {4}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID, matchedItem(&quot;Quantity&quot;), orderedQty, Convert.ToInt32(matchedItem(&quot;Quantity&quot;)) - orderedQty)]" UseDefaultEncoding="False" />
                               </Sequence>
                             </ActivityAction>
                           </ugas:GoogleSheetsApplicationScope.Body>
@@ -356,12 +350,13 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="754,108" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="754,275" sap2010:WorkflowViewState.IdRef="Sequence_22">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="720,167" sap2010:WorkflowViewState.IdRef="AppendLine_9" Text="[String.Format(&quot;[{0}] [WARNING] Item not found in Google SpreadSheet: inventory_table. Item ID {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), itemID)]" UseDefaultEncoding="False" />
                   <ui:Continue sap:VirtualizedContainerService.HintSize="720,48" sap2010:WorkflowViewState.IdRef="Continue_1" />
                 </Sequence>
               </If.Else>
