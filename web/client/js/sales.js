@@ -1,5 +1,104 @@
+// Establish a WebSocket connection to the server.
+const socket = io('http://localhost:3000');
+socket.on('connect', () => {
+    console.log(`Connected to server with ID: ${socket.id}`);
+});
+
 const cartItems = [];
 let inventoryItems = [];
+
+// Fetch inventory data from the server and populate the inventory table.
+function fetchInventory() {
+    fetch("/sales/getInventory")
+        .then(function (response) {
+            if (!response.ok) {
+                throw new Error("Failed to fetch inventory");
+            }
+
+            return response.json();
+        })
+        .then(function (items) {
+            inventoryItems = items;
+
+            const totalItemQty = items.length;
+
+            const availableToOrder = items.filter(function (item) {
+                return Number(item.item_quantity) > 0;
+            }).length;
+
+            const runningLow = items.filter(function (item) {
+                return Number(item.item_quantity) <= 5;
+            }).length;
+
+            // Update inventory summary counts.
+            document.getElementById("total-item-qty").textContent = totalItemQty;
+            document.getElementById("available-to-order").textContent = availableToOrder;
+            document.getElementById("running-low").textContent = runningLow;
+
+            const tableBody = document.getElementById("items-table-body");
+            tableBody.innerHTML = "";
+
+            items.forEach(function (item) {
+                // Create a new row for each item.
+                const row = document.createElement("tr");
+
+                const nameCell = document.createElement("td");
+                nameCell.className = "px-5 py-3";
+
+                const itemName = document.createElement("p");
+                itemName.className = "text-gray-500 text-sm";
+                itemName.textContent = item.item_name;
+
+                const itemId = document.createElement("p");
+                itemId.className = "text-gray-400 text-xs";
+                itemId.textContent = item.item_id + " · " + formatPrice(Number(item.item_price));
+
+                nameCell.appendChild(itemName);
+                nameCell.appendChild(itemId);
+
+                const qtyCell = document.createElement("td");
+                qtyCell.className = "text-gray-500 text-sm px-5 py-3";
+                qtyCell.textContent = item.item_quantity;
+
+                const statusCell = document.createElement("td");
+                statusCell.className = "text-gray-500 text-sm px-5 py-3";
+                statusCell.textContent = Number(item.item_quantity) > 0 ? "In Stock" : "Out of Stock";
+
+                const actionCell = document.createElement("td");
+                actionCell.className = "px-5 py-3";
+
+                const orderBtn = document.createElement("button");
+                orderBtn.type = "button";
+                orderBtn.textContent = "+";
+                orderBtn.className = "w-8 h-8 border border-gray-300 text-gray-500 rounded-md hover:bg-gray-100";
+
+                orderBtn.disabled = Number(item.item_quantity) <= 0;
+
+                if (orderBtn.disabled) {
+                    orderBtn.classList.add("opacity-40", "cursor-not-allowed");
+                }
+
+                orderBtn.addEventListener("click", function () {
+                    addToCart(item);
+                });
+
+                actionCell.appendChild(orderBtn);
+
+                row.appendChild(nameCell);
+                row.appendChild(qtyCell);
+                row.appendChild(statusCell);
+                row.appendChild(actionCell);
+
+                tableBody.appendChild(row);
+            });
+
+            // Update the cart display after fetching inventory.
+            updateCart();
+        })
+        .catch(function (error) {
+            console.error("Error fetching inventory:", error);
+        });
+}
 
 // Format a number as Malaysian Ringgit.
 function formatPrice(amount) {
@@ -220,93 +319,10 @@ function placeOrder() {
 
 // Fetch inventory and populate the table.
 document.addEventListener("DOMContentLoaded", function () {
-    fetch("/sales/getInventory")
-        .then(function (response) {
-            if (!response.ok) {
-                throw new Error("Failed to fetch inventory");
-            }
+    fetchInventory();
+});
 
-            return response.json();
-        })
-        .then(function (items) {
-            inventoryItems = items;
-
-            const totalItemQty = items.length;
-
-            const availableToOrder = items.filter(function (item) {
-                return Number(item.item_quantity) > 0;
-            }).length;
-
-            const runningLow = items.filter(function (item) {
-                return Number(item.item_quantity) <= 5;
-            }).length;
-
-            // Update inventory summary counts.
-            document.getElementById("total-item-qty").textContent = totalItemQty;
-            document.getElementById("available-to-order").textContent = availableToOrder;
-            document.getElementById("running-low").textContent = runningLow;
-
-            const tableBody = document.getElementById("items-table-body");
-            tableBody.innerHTML = "";
-
-            items.forEach(function (item) {
-                // Create a new row for each item.
-                const row = document.createElement("tr");
-
-                const nameCell = document.createElement("td");
-                nameCell.className = "px-5 py-3";
-
-                const itemName = document.createElement("p");
-                itemName.className = "text-gray-500 text-sm";
-                itemName.textContent = item.item_name;
-
-                const itemId = document.createElement("p");
-                itemId.className = "text-gray-400 text-xs";
-                itemId.textContent = item.item_id + " · " + formatPrice(Number(item.item_price));
-
-                nameCell.appendChild(itemName);
-                nameCell.appendChild(itemId);
-
-                const qtyCell = document.createElement("td");
-                qtyCell.className = "text-gray-500 text-sm px-5 py-3";
-                qtyCell.textContent = item.item_quantity;
-
-                const statusCell = document.createElement("td");
-                statusCell.className = "text-gray-500 text-sm px-5 py-3";
-                statusCell.textContent = Number(item.item_quantity) > 0 ? "In Stock" : "Out of Stock";
-
-                const actionCell = document.createElement("td");
-                actionCell.className = "px-5 py-3";
-
-                const orderBtn = document.createElement("button");
-                orderBtn.type = "button";
-                orderBtn.textContent = "+";
-                orderBtn.className = "w-8 h-8 border border-gray-300 text-gray-500 rounded-md hover:bg-gray-100";
-
-                orderBtn.disabled = Number(item.item_quantity) <= 0;
-
-                if (orderBtn.disabled) {
-                    orderBtn.classList.add("opacity-40", "cursor-not-allowed");
-                }
-
-                orderBtn.addEventListener("click", function () {
-                    addToCart(item);
-                });
-
-                actionCell.appendChild(orderBtn);
-
-                row.appendChild(nameCell);
-                row.appendChild(qtyCell);
-                row.appendChild(statusCell);
-                row.appendChild(actionCell);
-
-                tableBody.appendChild(row);
-            });
-
-            // Update the cart display after fetching inventory.
-            updateCart();
-        })
-        .catch(function (error) {
-            console.error("Error fetching inventory:", error);
-        });
+socket.on('updateStock', function () {
+    // Fetch the latest inventory data when the stock is updated.
+    fetchInventory();
 });

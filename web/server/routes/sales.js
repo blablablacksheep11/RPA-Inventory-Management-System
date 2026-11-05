@@ -1,9 +1,10 @@
+import 'dotenv/config';
 import express from 'express';
 import fs from 'fs';
 import path from 'path';
-import client from '../services/sheetdb.js';
 import crypto from 'crypto';
 import { fileURLToPath } from 'url';
+import { socket } from '../services/socket.js';
 
 const router = express.Router();
 
@@ -25,13 +26,13 @@ router.get('/getInventory', async (req, res) => {
     try {
         // Fetch data from both sheets in parallel
         const [items, quantity] = await Promise.all([
-            client.read({ sheet: "item_list" }),
-            client.read({ sheet: "inventory_table" })
+            fetch(`${process.env.SHEETDB_API_URL}?sheet=item_list&ignore_cache=1`).then((response) => response.json()),
+            fetch(`${process.env.SHEETDB_API_URL}?sheet=inventory_table&ignore_cache=1`).then((response) => response.json())
         ]);
 
         // Join the data based on ItemID
-        const joinedData = JSON.parse(items).map(function (item) {
-            const itemQty = JSON.parse(quantity).find(function (inv) {
+        const joinedData = items.map(function (item) {
+            const itemQty = quantity.find(function (inv) {
                 return inv.ItemID === item.ID;
             }) || {};
 
@@ -71,18 +72,24 @@ router.post('/placeOrder', async (req, res) => {
 
     try {
         // Insert order into the orders sheet
-        await client.create(
-            {
-                OrderID: orderId,
-                OrderDate: orderDate,
-                Items: JSON.stringify(orderItems),
-                Status: 'Pending'
+        await fetch(`${process.env.SHEETDB_API_URL}?sheet=orders`, {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
             },
-            "orders"
-        );
+            body: JSON.stringify({
+                data: {
+                    OrderID: orderId,
+                    OrderDate: orderDate,
+                    Items: JSON.stringify(orderItems),
+                    Status: 'Pending'
+                }
+            })
+        })
 
         const dirPath = path.join(__dirname, '../../../uipath/orders');
-        console.log(dirPath);
+
         // Ensure the directory exists
         if (!fs.existsSync(dirPath)) {
             fs.mkdirSync(dirPath, { recursive: true });
@@ -102,5 +109,17 @@ router.post('/placeOrder', async (req, res) => {
 
     res.json({ message: 'Order placed successfully', orderId });
 })
+
+// POST to update stock level after order processing (uipath will call this endpoint)
+router.post('/updateStock', async (req, res) => {
+    try {
+        socket.emit('updateStock'); // Emit the updateStock event to the client side
+    } catch (error) {
+        console.error('Error emitting updateStock event:', error);
+        return res.status(500).json({ error: 'Failed to emit updateStock event' });
+    }
+
+    res.json({ message: 'Stock updated successfully' });
+});
 
 export default router;
