@@ -3,8 +3,22 @@
   "entryPoints": [
     {
       "filePath": "Main.xaml",
-      "uniqueId": "cfc0d2b3-52fb-435f-b406-bc2ef1791f51",
+      "uniqueId": "d7e55afe-336a-41fe-934f-5aed927e3fe7",
       "type": "process"
+    },
+    {
+      "filePath": "POProcessing.xaml",
+      "uniqueId": "71604d15-5344-4396-9bd4-30aad995c694",
+      "type": "process",
+      "input": {
+        "type": "object",
+        "properties": {
+          "in_FilePath": {
+            "type": "string"
+          }
+        },
+        "required": []
+      }
     }
   ]
 }
