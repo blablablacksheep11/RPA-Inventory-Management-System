@@ -88,7 +88,7 @@ router.post('/placeOrder', async (req, res) => {
             })
         })
 
-        const dirPath = path.join(__dirname, '../../../uipath/orders');
+        const dirPath = path.join(__dirname, '../../../uipath/Stocker/Input/Orders');
 
         // Ensure the directory exists
         if (!fs.existsSync(dirPath)) {
