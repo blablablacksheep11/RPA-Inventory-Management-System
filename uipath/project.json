@@ -2,7 +2,7 @@
   "name": "inventory_management_system",
   "projectId": "902c1435-affb-420f-8c9e-4603ab6777ab",
   "description": "RPA Project",
-  "main": "POProcessing.xaml",
+  "main": "Main.xaml",
   "dependencies": {
     "UiPath.AppleNumbers.Activities": "[1.1.10]",
     "UiPath.DocumentUnderstanding.Activities": "[3.3.0]",
@@ -56,6 +56,12 @@
     {
       "filePath": "POProcessing.xaml",
       "uniqueId": "71604d15-5344-4396-9bd4-30aad995c694",
+      "input": [],
+      "output": []
+    },
+    {
+      "filePath": "Main.xaml",
+      "uniqueId": "d7e55afe-336a-41fe-934f-5aed927e3fe7",
       "input": [],
       "output": []
     }

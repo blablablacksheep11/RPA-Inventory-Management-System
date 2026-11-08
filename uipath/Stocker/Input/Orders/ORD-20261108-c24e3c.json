@@ -1,0 +1,15 @@
+{
+  "orderId": "ORD-20261108-c24e3c",
+  "orderDate": "2026-11-08T12:30:44.192Z",
+  "items": [
+    {
+      "itemID": "ELC-LAP-001",
+      "quantity": 1
+    },
+    {
+      "itemID": "ELC-LAP-002",
+      "quantity": 1
+    }
+  ],
+  "status": "Pending"
+}
