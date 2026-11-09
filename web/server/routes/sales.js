@@ -56,7 +56,10 @@ router.post('/placeOrder', async (req, res) => {
     const { items } = req.body;
 
     const orderId = generateOrderId();
-    const orderDate = new Date().toISOString();
+    const orderDate = new Date().toLocaleString("sv-SE", {
+        timeZone: "Asia/Kuala_Lumpur",
+        hour12: false
+    }).replace(",", "");;
 
     const orderItems = items.map(item => ({
         itemID: item.item_id,
@@ -83,7 +86,8 @@ router.post('/placeOrder', async (req, res) => {
                     OrderID: orderId,
                     OrderDate: orderDate,
                     Items: JSON.stringify(orderItems),
-                    Status: 'Pending'
+                    Status: 'Pending',
+                    ProcessedAt: '--'
                 }
             })
         })

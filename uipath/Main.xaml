@@ -40,6 +40,7 @@
       <x:String>System.Windows.Threading</x:String>
       <x:String>UiPath.Shared.Activities.Business</x:String>
       <x:String>System.Numerics</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
     </sco:Collection>
   </TextExpression.NamespacesForImplementation>
   <TextExpression.ReferencesForImplementation>
@@ -112,7 +113,7 @@
       <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main" sap:VirtualizedContainerService.HintSize="1222,4012" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main" sap:VirtualizedContainerService.HintSize="1103,4496" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:List(si:FileSystemWatcher)" Default="[New List(Of FileSystemWatcher)]" Name="watchers" />
       <Variable x:TypeArguments="scc:ConcurrentQueue(x:String)" Default="[New ConcurrentQueue(Of String)]" Name="detectedFiles" />
@@ -123,7 +124,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:InvokeCode ContinueOnError="{x:Null}" Code="' PO folder watcher&#xA;Dim poWatcher As New FileSystemWatcher()&#xA;poWatcher.Path = &quot;Stocker\Input\PO&quot;&#xA;poWatcher.Filter = &quot;*.pdf&quot;&#xA;poWatcher.IncludeSubdirectories = False&#xA;poWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler poWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler poWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;poWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(poWatcher)&#xA;&#xA;&#xA;' Orders folder watcher&#xA;Dim ordersWatcher As New FileSystemWatcher()&#xA;ordersWatcher.Path = &quot;Stocker\Input\Orders&quot;&#xA;ordersWatcher.Filter = &quot;*.json&quot;&#xA;ordersWatcher.IncludeSubdirectories = False&#xA;ordersWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler ordersWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler ordersWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;ordersWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(ordersWatcher)&#xA;&#xA;&#xA;' Returns folder watcher&#xA;Dim returnsWatcher As New FileSystemWatcher()&#xA;returnsWatcher.Path = &quot;Stocker\Input\Returns&quot;&#xA;returnsWatcher.Filter = &quot;*.*&quot;&#xA;returnsWatcher.IncludeSubdirectories = False&#xA;returnsWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler returnsWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler returnsWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;returnsWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(returnsWatcher)&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="510,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="' PO folder watcher&#xA;Dim poWatcher As New FileSystemWatcher()&#xA;poWatcher.Path = &quot;Stocker\Input\PO&quot;&#xA;poWatcher.Filter = &quot;*.pdf&quot;&#xA;poWatcher.IncludeSubdirectories = False&#xA;poWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler poWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler poWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;poWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(poWatcher)&#xA;&#xA;&#xA;' Orders folder watcher&#xA;Dim ordersWatcher As New FileSystemWatcher()&#xA;ordersWatcher.Path = &quot;Stocker\Input\Orders&quot;&#xA;ordersWatcher.Filter = &quot;*.json&quot;&#xA;ordersWatcher.IncludeSubdirectories = False&#xA;ordersWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler ordersWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler ordersWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;ordersWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(ordersWatcher)&#xA;&#xA;&#xA;' Returns folder watcher&#xA;Dim returnsWatcher As New FileSystemWatcher()&#xA;returnsWatcher.Path = &quot;Stocker\Input\Returns&quot;&#xA;returnsWatcher.Filter = &quot;*.*&quot;&#xA;returnsWatcher.IncludeSubdirectories = False&#xA;returnsWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler returnsWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler returnsWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;returnsWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(returnsWatcher)&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="524,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
       <ui:InvokeCode.Arguments>
         <InArgument x:TypeArguments="scc:ConcurrentQueue(x:String)" x:Key="in_DetectedFiles">[detectedFiles]</InArgument>
         <InArgument x:TypeArguments="scg:List(si:FileSystemWatcher)" x:Key="in_Watchers">[watchers]</InArgument>
@@ -135,7 +136,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:InvokeCode>
-    <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="*.pdf" Folder="Stocker/Input/PO" sap:VirtualizedContainerService.HintSize="510,636" sap2010:WorkflowViewState.IdRef="ForEachFileX_4" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+    <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="*.pdf" Folder="Stocker/Input/PO" sap:VirtualizedContainerService.HintSize="524,636" sap2010:WorkflowViewState.IdRef="ForEachFileX_4" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
       <ui:ForEachFileX.Body>
         <ActivityAction x:TypeArguments="si1:FileInfo, x:Int32">
           <ActivityAction.Argument1>
@@ -172,7 +173,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:ForEachFileX>
-    <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="*.json" Folder="Stocker/Input/Orders" sap:VirtualizedContainerService.HintSize="510,636" sap2010:WorkflowViewState.IdRef="ForEachFileX_2" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+    <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="*.json" Folder="Stocker/Input/Orders" sap:VirtualizedContainerService.HintSize="524,636" sap2010:WorkflowViewState.IdRef="ForEachFileX_2" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
       <ui:ForEachFileX.Body>
         <ActivityAction x:TypeArguments="si1:FileInfo, x:Int32">
           <ActivityAction.Argument1>
@@ -203,7 +204,7 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:ForEachFileX>
-    <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="*.*" Folder="Stocker/Input/Returns" sap:VirtualizedContainerService.HintSize="510,636" sap2010:WorkflowViewState.IdRef="ForEachFileX_3" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
+    <ui:ForEachFileX DisplayName="For Each File in Folder" Filter="*.*" Folder="Stocker/Input/Returns" sap:VirtualizedContainerService.HintSize="524,636" sap2010:WorkflowViewState.IdRef="ForEachFileX_3" IncludeSubDirectories="False" OrderBy="NameAscFirst" SkipFolderWithoutPermission="False">
       <ui:ForEachFileX.Body>
         <ActivityAction x:TypeArguments="si1:FileInfo, x:Int32">
           <ActivityAction.Argument1>
@@ -234,9 +235,9 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:ForEachFileX>
-    <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While" sap:VirtualizedContainerService.HintSize="510,1678" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+    <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While" sap:VirtualizedContainerService.HintSize="524,2162" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
       <ui:InterruptibleWhile.Body>
-        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="508,1556" sap2010:WorkflowViewState.IdRef="Sequence_7">
+        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="522,2040" sap2010:WorkflowViewState.IdRef="Sequence_7">
           <Sequence.Variables>
             <Variable x:TypeArguments="x:Boolean" Name="hasFile" />
           </Sequence.Variables>
@@ -245,14 +246,14 @@
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim nextPath As String = Nothing&#xA;&#xA;out_HasFile = in_DetectedFiles.TryDequeue(nextPath)&#xA;&#xA;If out_HasFile Then&#xA;    out_FilePath = nextPath&#xA;Else&#xA;    out_FilePath = String.Empty&#xA;End If&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="474,403" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
+          <ui:InvokeCode ContinueOnError="{x:Null}" Code="Dim nextPath As String = Nothing&#xA;&#xA;out_HasFile = in_DetectedFiles.TryDequeue(nextPath)&#xA;&#xA;If out_HasFile Then&#xA;    out_FilePath = nextPath&#xA;Else&#xA;    out_FilePath = String.Empty&#xA;End If&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="488,403" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
             <ui:InvokeCode.Arguments>
               <InArgument x:TypeArguments="scc:ConcurrentQueue(x:String)" x:Key="in_DetectedFiles">[detectedFiles]</InArgument>
               <OutArgument x:TypeArguments="x:Boolean" x:Key="out_HasFile">[hasFile]</OutArgument>
               <OutArgument x:TypeArguments="x:String" x:Key="out_FilePath">[filePath]</OutArgument>
             </ui:InvokeCode.Arguments>
           </ui:InvokeCode>
-          <If Condition="[Not hasFile]" sap:VirtualizedContainerService.HintSize="474,271" sap2010:WorkflowViewState.IdRef="If_1">
+          <If Condition="[Not hasFile]" sap:VirtualizedContainerService.HintSize="488,271" sap2010:WorkflowViewState.IdRef="If_1">
             <If.Then>
               <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,108" sap2010:WorkflowViewState.IdRef="Sequence_8">
                 <sap:WorkflowViewStateService.ViewState>
@@ -264,25 +265,53 @@
               </Sequence>
             </If.Then>
           </If>
-          <If Condition="[filePath.StartsWith(&quot;Stocker\Input\PO\&quot;, StringComparison.OrdinalIgnoreCase)]" sap:VirtualizedContainerService.HintSize="474,391" sap2010:WorkflowViewState.IdRef="If_2">
+          <If Condition="[filePath.StartsWith(&quot;Stocker\Input\PO\&quot;, StringComparison.OrdinalIgnoreCase)]" sap:VirtualizedContainerService.HintSize="488,633" sap2010:WorkflowViewState.IdRef="If_2">
             <If.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_19">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,470" sap2010:WorkflowViewState.IdRef="Sequence_19">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="POProcessing - Invoke Workflow File (POProcessing.xaml)" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="POProcessing.xaml">
-                  <ui:InvokeWorkflowFile.Arguments>
-                    <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[filePath]</InArgument>
-                  </ui:InvokeWorkflowFile.Arguments>
-                </ui:InvokeWorkflowFile>
+                <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="452,410" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+                  <TryCatch.Try>
+                    <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="POProcessing - Invoke Workflow File (POProcessing.xaml)" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="POProcessing.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[filePath]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                    </Sequence>
+                  </TryCatch.Try>
+                  <TryCatch.Catches>
+                    <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch`1_5">
+                      <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="exception" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </ActivityAction>
+                    </Catch>
+                  </TryCatch.Catches>
+                </TryCatch>
               </Sequence>
             </If.Then>
           </If>
-          <ui:IfElseIfV2 Condition="[filePath.StartsWith(&quot;Stocker\Input\Orders\&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Else If" sap:VirtualizedContainerService.HintSize="474,431" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1">
+          <ui:IfElseIfV2 Condition="[filePath.StartsWith(&quot;Stocker\Input\Orders\&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Else If" sap:VirtualizedContainerService.HintSize="488,673" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1">
             <ui:IfElseIfV2.Else>
-              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="472,25" sap2010:WorkflowViewState.IdRef="Sequence_21">
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,25" sap2010:WorkflowViewState.IdRef="Sequence_21">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -294,17 +323,45 @@
               <sc:BindingList x:TypeArguments="ui:IfElseIfBlock" AllowEdit="True" AllowNew="True" AllowRemove="True" RaiseListChangedEvents="True" />
             </ui:IfElseIfV2.ElseIfs>
             <ui:IfElseIfV2.Then>
-              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="472,228" sap2010:WorkflowViewState.IdRef="Sequence_20">
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,470" sap2010:WorkflowViewState.IdRef="Sequence_20">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
-                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="OrderProcessing - Invoke Workflow File (OrderProcessing.xaml)" sap:VirtualizedContainerService.HintSize="438,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="OrderProcessing.xaml">
-                  <ui:InvokeWorkflowFile.Arguments>
-                    <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[filePath]</InArgument>
-                  </ui:InvokeWorkflowFile.Arguments>
-                </ui:InvokeWorkflowFile>
+                <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="452,410" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+                  <TryCatch.Try>
+                    <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="OrderProcessing - Invoke Workflow File (OrderProcessing.xaml)" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_4" UnSafe="False" WorkflowFileName="OrderProcessing.xaml">
+                        <ui:InvokeWorkflowFile.Arguments>
+                          <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[filePath]</InArgument>
+                        </ui:InvokeWorkflowFile.Arguments>
+                      </ui:InvokeWorkflowFile>
+                    </Sequence>
+                  </TryCatch.Try>
+                  <TryCatch.Catches>
+                    <Catch x:TypeArguments="ui:BusinessRuleException" sap2010:WorkflowViewState.IdRef="Catch`1_6">
+                      <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+                        <ActivityAction.Argument>
+                          <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="exception" />
+                        </ActivityAction.Argument>
+                        <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,25" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </Sequence>
+                      </ActivityAction>
+                    </Catch>
+                  </TryCatch.Catches>
+                </TryCatch>
               </Sequence>
             </ui:IfElseIfV2.Then>
           </ui:IfElseIfV2>

@@ -178,7 +178,7 @@
       <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="OrderProcessing" sap:VirtualizedContainerService.HintSize="1103,9868" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="OrderProcessing" sap:VirtualizedContainerService.HintSize="1103,9971" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataTable" Name="orders" />
       <Variable x:TypeArguments="njl:JObject" Name="jsonObject" />
@@ -277,7 +277,6 @@
         <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine("Stocker\Processing\Orders", System.IO.Path.GetFileName(in_FilePath))]</InArgument>
       </Assign.Value>
     </Assign>
-    <ui:MessageBox Caption="{x:Null}" ChosenButton="{x:Null}" AutoCloseAfter="00:00:00" DisplayName="Message Box" sap:VirtualizedContainerService.HintSize="720,123" sap2010:WorkflowViewState.IdRef="MessageBox_1" Text="[newFilePath]" />
     <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[newFilePath]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="720,193" sap2010:WorkflowViewState.IdRef="MoveFile_2" Path="[in_FilePath]" />
     <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="720,167" sap2010:WorkflowViewState.IdRef="AppendLine_49" Text="[String.Format(&quot;[{0}] [INFO] Starting order processing. Order ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), Path.GetFileNameWithoutExtension(System.IO.Path.GetFileName(newFilePath)))]" UseDefaultEncoding="False" />
     <ui:ReadTextFile File="{x:Null}" Content="[jsonText]" DisplayName="Read Text File" FileName="[newFilePath]" sap:VirtualizedContainerService.HintSize="720,124" sap2010:WorkflowViewState.IdRef="ReadTextFile_2">
@@ -374,7 +373,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_50" Text="[String.Format(&quot;[{0}] [WARNING] Order ID: {1} skipped due to no matching order record in Google Spreadsheet: orders.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
-                <TerminateWorkflow DisplayName="Terminate Workflow" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="TerminateWorkflow_1" Reason="Order not found in Google Spreadsheet: orders" />
+                <Throw Exception="[New BusinessRuleException(&quot;Order not found in Google Spreadsheet: orders&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
               </Sequence>
             </If.Then>
             <If.Else>
@@ -385,7 +384,7 @@
                   </scg:Dictionary>
                 </sap:WorkflowViewStateService.ViewState>
                 <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_51" Text="[String.Format(&quot;[{0}] [WARNING] Order ID: {1} skipped. Completed order.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
-                <TerminateWorkflow DisplayName="Terminate Workflow" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="TerminateWorkflow_2" Reason="Completed order" />
+                <Throw Exception="[New BusinessRuleException(&quot;Completed order&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_2" />
               </Sequence>
             </If.Else>
           </If>
@@ -406,7 +405,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_52" Text="[String.Format(&quot;[{0}] [WARNING] Order ID: {1} skipped due order item do not match records in Google Spreadsheet: orders.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
-          <TerminateWorkflow DisplayName="Terminate Workflow" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="TerminateWorkflow_3" Reason="Ordered item deosn't matched with Google Spreadsheet: orders" />
+          <Throw Exception="[New BusinessRuleException(&quot;Ordered item deosn't matched with Google Spreadsheet: orders&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_3" />
         </Sequence>
       </If.Then>
     </If>
@@ -471,21 +470,21 @@
         </Sequence>
       </TryCatch.Finally>
     </TryCatch>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,2097" sap2010:WorkflowViewState.IdRef="TryCatch_11">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,2323" sap2010:WorkflowViewState.IdRef="TryCatch_11">
       <TryCatch.Try>
-        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,1481" sap2010:WorkflowViewState.IdRef="Sequence_119">
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,1707" sap2010:WorkflowViewState.IdRef="Sequence_119">
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
               <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,1421" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_5" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+          <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,1647" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_5" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
             <ugas:GoogleSheetsApplicationScope.Body>
               <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
                 </ActivityAction.Argument>
-                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,1110" sap2010:WorkflowViewState.IdRef="Sequence_118">
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,1336" sap2010:WorkflowViewState.IdRef="Sequence_118">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -514,6 +513,7 @@
                       </Sequence>
                     </If.Else>
                   </If>
+                  <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;E&quot; + (matchedOrderSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_7" IsInsideBatchUpdateScope="False" SheetName="orders" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
                   <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_56" Text="[String.Format(&quot;[{0}] [SUCCESS] Order status updated in Google Spreadsheet: orders. Order ID: {1}. Status: Completed&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
                 </Sequence>
               </ActivityAction>
