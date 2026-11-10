@@ -6,6 +6,7 @@ import { createServer } from 'http';
 import { socketSetup } from './services/socket.js';
 import salesRoutes from './routes/sales.js';
 import returnsRoutes from './routes/returns.js';
+import servicesRoutes from './routes/services.js';
 
 // Create an Express application
 const app = express();
@@ -25,6 +26,7 @@ app.use(express.static(path.join(__dirname, '../client')));
 app.use(express.json());
 app.use('/sales', salesRoutes);
 app.use('/returns', returnsRoutes);
+app.use('/services', servicesRoutes);
 
 // Serve the home page
 app.get('/', (req, res) => {

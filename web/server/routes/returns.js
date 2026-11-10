@@ -1,21 +1,12 @@
 import 'dotenv/config';
 import express from 'express';
-import fs from 'fs';
 import path from 'path';
-import crypto from 'crypto';
 import { fileURLToPath } from 'url';
-import { socket } from '../services/socket.js';
 
 const router = express.Router();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-
-function generateReturnId() {
-    const dateStr = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-    const randomBytes = crypto.randomBytes(3).toString('hex');
-    return `RET-${dateStr}-${randomBytes}`;
-}
 
 router.get('/', (req, res) => {
     res.sendFile(path.join(__dirname, '../../client/returns.html'));
