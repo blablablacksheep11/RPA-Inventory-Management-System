@@ -135,7 +135,7 @@
       <AssemblyReference>UiPath.IntegrationService.Activities.Runtime</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="StockAdjustment" sap:VirtualizedContainerService.HintSize="1103,8295" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="StockAdjustment" sap:VirtualizedContainerService.HintSize="1103,10599" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Int32" Name="matchedReturnSheetIndex" />
       <Variable x:TypeArguments="sd:DataTable" Name="returns" />
@@ -146,10 +146,10 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,2135" sap2010:WorkflowViewState.IdRef="TryCatch_1">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
-          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
           <x:Boolean x:Key="IsPinned">False</x:Boolean>
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
@@ -230,7 +230,7 @@
         <InArgument x:TypeArguments="x:Int32">[returns.AsEnumerable().ToList().FindIndex(Function(r) r("ReturnID").ToString().Trim().Equals(in_ReturnID, StringComparison.OrdinalIgnoreCase))]</InArgument>
       </Assign.Value>
     </Assign>
-    <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[in_ReturnDecision.ToLower()]" sap:VirtualizedContainerService.HintSize="720,8040" sap2010:WorkflowViewState.IdRef="Switch`1_1">
+    <Switch x:TypeArguments="x:String" DisplayName="Switch" Expression="[in_ReturnDecision.ToLower()]" sap:VirtualizedContainerService.HintSize="720,8266" sap2010:WorkflowViewState.IdRef="Switch`1_1">
       <Switch.Default>
         <Sequence DisplayName="Default" sap:VirtualizedContainerService.HintSize="718,25" sap2010:WorkflowViewState.IdRef="Sequence_2">
           <sap:WorkflowViewStateService.ViewState>
@@ -337,7 +337,7 @@
                                 </sap:WorkflowViewStateService.ViewState>
                               </uga:WriteCell>
                               <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;C&quot; + (currentReturnedItemSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="416,226" sap2010:WorkflowViewState.IdRef="WriteCell_9" IsInsideBatchUpdateScope="False" SheetName="inventory_table" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
-                              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_9" Text="[String.Format(&quot;[{0}] [SUCCESS] Successfully stock in returned item: {1}. Original stock in hand: {2} | Added quantity: {3} | New stock in hand: {4}&quot;, &#xD;&#xA;DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &#xD;&#xA;currentReturnedItem(&quot;itemID&quot;), &#xD;&#xA;inventoryTable.Rows(currentReturnedItemSheetIndex)(&quot;Quantity&quot;).ToString(), &#xD;&#xA;currentReturnedItem(&quot;quantity&quot;).ToString(), &#xD;&#xA;(Convert.ToInt32(inventoryTable.Rows(currentReturnedItemSheetIndex)(&quot;Quantity&quot;)) + Convert.ToInt32(currentReturnedItem(&quot;quantity&quot;))).ToString())]" UseDefaultEncoding="False" />
+                              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_9" Text="[String.Format(&quot;[{0}] [SUCCESS] Successfully stock in returned item: {1}. Original stock in hand: {2} | Added quantity: {3} | New stock in hand: {4}&quot;, &#xA;DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &#xA;currentReturnedItem(&quot;itemID&quot;), &#xA;inventoryTable.Rows(currentReturnedItemSheetIndex)(&quot;Quantity&quot;).ToString(), &#xA;currentReturnedItem(&quot;quantity&quot;).ToString(), &#xA;(Convert.ToInt32(inventoryTable.Rows(currentReturnedItemSheetIndex)(&quot;Quantity&quot;)) + Convert.ToInt32(currentReturnedItem(&quot;quantity&quot;))).ToString())]" UseDefaultEncoding="False" />
                               <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_13" Text="[String.Format(&quot;[{0}] [INFO] Performing stock out on replacement item: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), currentReplacementItem(&quot;itemID&quot;))]" UseDefaultEncoding="False" />
                               <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" sap2010:Annotation.AnnotationText="Stock out the original item" AuthScopesInvalid="False" Cell="[&quot;B&quot; + (currentReplacementItemSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="416,257" sap2010:WorkflowViewState.IdRef="WriteCell_7" IsInsideBatchUpdateScope="False" SheetName="inventory_table" Value="[(Convert.ToInt32(inventoryTable.Rows(currentReplacementItemSheetIndex)(&quot;Quantity&quot;)) - Convert.ToInt32(currentReplacementItem(&quot;quantity&quot;))).ToString()]">
                                 <sap:WorkflowViewStateService.ViewState>
@@ -347,7 +347,7 @@
                                 </sap:WorkflowViewStateService.ViewState>
                               </uga:WriteCell>
                               <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;C&quot; + (currentReplacementItemSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="416,226" sap2010:WorkflowViewState.IdRef="WriteCell_10" IsInsideBatchUpdateScope="False" SheetName="inventory_table" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
-                              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="AppendLine_14" Text="[String.Format(&quot;[{0}] [SUCCESS] Successfully stock out replacement item: {1}. Original stock in hand: {2} | Added quantity: {3} | New stock in hand: {4}&quot;, &#xD;&#xA;DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &#xD;&#xA;currentReplacementItem(&quot;itemID&quot;), &#xD;&#xA;inventoryTable.Rows(currentReplacementItemSheetIndex)(&quot;Quantity&quot;).ToString(), &#xD;&#xA;currentReplacementItem(&quot;quantity&quot;).ToString(), &#xD;&#xA;(Convert.ToInt32(inventoryTable.Rows(currentReplacementItemSheetIndex)(&quot;Quantity&quot;)) + Convert.ToInt32(currentReplacementItem(&quot;quantity&quot;))).ToString())]" UseDefaultEncoding="False" />
+                              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="AppendLine_14" Text="[String.Format(&quot;[{0}] [SUCCESS] Successfully stock out replacement item: {1}. Original stock in hand: {2} | Added quantity: {3} | New stock in hand: {4}&quot;, &#xA;DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), &#xA;currentReplacementItem(&quot;itemID&quot;), &#xA;inventoryTable.Rows(currentReplacementItemSheetIndex)(&quot;Quantity&quot;).ToString(), &#xA;currentReplacementItem(&quot;quantity&quot;).ToString(), &#xA;(Convert.ToInt32(inventoryTable.Rows(currentReplacementItemSheetIndex)(&quot;Quantity&quot;)) + Convert.ToInt32(currentReplacementItem(&quot;quantity&quot;))).ToString())]" UseDefaultEncoding="False" />
                             </Sequence>
                           </ActivityAction>
                         </ui:ForEach.Body>
@@ -477,20 +477,20 @@
           </ugas:GoogleSheetsApplicationScope.CredentialSecret>
         </ugas:GoogleSheetsApplicationScope>
       </Sequence>
-      <Sequence x:Key="admin_review" DisplayName="Case" sap:VirtualizedContainerService.HintSize="718,982" sap2010:WorkflowViewState.IdRef="Sequence_5">
+      <Sequence x:Key="admin_review" DisplayName="Case" sap:VirtualizedContainerService.HintSize="718,1208" sap2010:WorkflowViewState.IdRef="Sequence_5">
         <sap:WorkflowViewStateService.ViewState>
           <scg:Dictionary x:TypeArguments="x:String, x:Object">
             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
             <x:Boolean x:Key="IsPinned">False</x:Boolean>
           </scg:Dictionary>
         </sap:WorkflowViewStateService.ViewState>
-        <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,922" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_3" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+        <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,1148" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_3" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
           <ugas:GoogleSheetsApplicationScope.Body>
             <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
               <ActivityAction.Argument>
                 <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
               </ActivityAction.Argument>
-              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,611" sap2010:WorkflowViewState.IdRef="Sequence_8">
+              <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,837" sap2010:WorkflowViewState.IdRef="Sequence_8">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -498,6 +498,7 @@
                 </sap:WorkflowViewStateService.ViewState>
                 <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_24" Text="[String.Format(&quot;[{0}] [INFO] Updating return status in Google Spreadsheet: returns. Return ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), in_ReturnID)]" UseDefaultEncoding="False" />
                 <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;J&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_3" IsInsideBatchUpdateScope="False" SheetName="returns" Value="Review_required" />
+                <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;K&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_17" IsInsideBatchUpdateScope="False" SheetName="returns" Value="[in_ApprovalRejectionReason]" />
                 <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_23" Text="[String.Format(&quot;[{0}] [SUCCESS] Return status updated in Google Spreadsheet: returns. Return ID: {1}. Status: Review_required&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), in_ReturnID)]" UseDefaultEncoding="False" />
               </Sequence>
             </ActivityAction>
