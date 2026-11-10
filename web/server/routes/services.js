@@ -142,14 +142,14 @@ router.post('/submitReturn', async (req, res) => {
         }
 
         const jsonReturnRecord = {
-            returnID: returnID,
+            returnId: returnID,
             returnDate: requestedAt,
-            orderID: orderID,
+            orderId: orderID,
             category: category, // 'Refund' or 'Exchange'
             returnedItems: JSON.stringify(returnedItems || []),
             replacementItems: JSON.stringify(replacementItemsPayload || []),
             returnReason: returnReason || '',
-            Status: 'Pending',
+            status: 'Pending',
         };
 
         const dirPath = path.join(__dirname, '../../../uipath/Stocker/Input/Returns');
