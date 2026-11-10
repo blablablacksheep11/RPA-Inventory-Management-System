@@ -49,38 +49,83 @@ router.get('/getInventory', async (req, res) => {
     }
 });
 
+
 router.get('/getOrderItems/:orderID', async (req, res) => {
     const { orderID } = req.params;
+
     try {
-        // Fetch sales/orders sheet
-        const orderRes = await fetch(`${process.env.SHEETDB_API_URL}?sheet=orders&ignore_cache=1`);
-        if (!orderRes.ok) throw new Error('Failed to fetch order');
+        // 1. Fetch orders sheet
+        const orderRes = await fetch(
+            `${process.env.SHEETDB_API_URL}?sheet=orders&ignore_cache=1`
+        );
+
+        if (!orderRes.ok) {
+            throw new Error('Failed to fetch orders');
+        }
+
         const orders = await orderRes.json();
 
-        if (!orders || orders.length === 0) {
-            return res.status(404).json({ error: 'Order not found' });
+        // 2. Find the specific order
+        const orderRecord = orders.find(
+            item => String(item.OrderID) === String(orderID)
+        );
+
+        if (!orderRecord) {
+            return res.status(404).json({
+                error: 'Order not found'
+            });
         }
 
-        // Assuming orders sheet stores items as a JSON string or you can aggregate them
-        const orderRecord = orders.find(
-            item => String(item.OrderID) == String(orderID)
-        );
+        // 3. Parse order items
         let orderItems = [];
+
         try {
             orderItems = JSON.parse(orderRecord.Items || '[]');
-        } catch (e) {
-            orderItems = [];
+        } catch (error) {
+            throw new Error('Invalid order items JSON format');
         }
 
+        // 4. Fetch item_list sheet
+        const itemRes = await fetch(
+            `${process.env.SHEETDB_API_URL}?sheet=item_list&ignore_cache=1`
+        );
+
+        if (!itemRes.ok) {
+            throw new Error('Failed to fetch item list');
+        }
+
+        const availableItems = await itemRes.json();
+
+        // 5. Match ItemID and include ItemName
+        const enrichedItems = orderItems.map(item => {
+            const itemDetails = availableItems.find(
+                product => String(product.ID) === String(item.itemID)
+            );
+
+            return {
+                itemID: item.itemID,
+                name: itemDetails
+                    ? itemDetails.Name
+                    : 'Unknown Item',
+                quantity: item.quantity
+            };
+        });
+
+        // 6. Return order items with item names
         res.json({
             orderID: orderRecord.OrderID,
-            items: orderItems
+            items: enrichedItems
         });
+
     } catch (error) {
         console.error('Error fetching order items:', error);
-        res.status(500).json({ error: 'Failed to fetch order items' });
+
+        res.status(500).json({
+            error: 'Failed to fetch order items'
+        });
     }
 });
+
 
 // 2. Get all catalog items (used for selection during exchange)
 router.get('/getCatalogItems', async (req, res) => {
@@ -146,8 +191,8 @@ router.post('/submitReturn', async (req, res) => {
             returnDate: requestedAt,
             orderId: orderID,
             category: category, // 'Refund' or 'Exchange'
-            returnedItems: JSON.stringify(returnedItems || []),
-            replacementItems: JSON.stringify(replacementItemsPayload || []),
+            returnedItems: returnedItems || [],
+            replacementItems: replacementItemsPayload || [],
             returnReason: returnReason || '',
             status: 'Pending',
         };

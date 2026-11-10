@@ -63,13 +63,13 @@ async function lookupOrder() {
                 const checkbox = document.createElement('input');
                 checkbox.type = "checkbox";
                 checkbox.name = "returnItemCheckbox";
-                checkbox.value = item.itemID || item.id;
-                checkbox.dataset.name = item.name || item.ItemName || "Product";
+                checkbox.value = item.itemID;
+                checkbox.dataset.name = item.name || "Product";
                 checkbox.className = "w-4 h-4 text-teal-600 rounded focus:ring-teal-500";
 
                 const nameSpan = document.createElement('span');
                 nameSpan.className = "text-sm font-medium text-gray-800";
-                nameSpan.textContent = `${item.name || item.ItemName || item.itemID} (ID: ${item.itemID || item.id})`;
+                nameSpan.textContent = `${item.name} (ID: ${item.itemID})`;
 
                 leftDiv.appendChild(checkbox);
                 leftDiv.appendChild(nameSpan);
@@ -80,7 +80,7 @@ async function lookupOrder() {
                 qtyInput.max = item.quantity || 5;
                 qtyInput.value = "1";
                 qtyInput.className = "w-20 px-2 py-1 border border-gray-300 rounded-lg text-sm text-center";
-                qtyInput.id = `qty-${item.itemID || item.id}`;
+                qtyInput.id = `qty-${item.itemID}`;
 
                 label.appendChild(leftDiv);
                 label.appendChild(qtyInput);
