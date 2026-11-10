@@ -1,0 +1,1161 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="ReturnProcessing" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:isactr="http://schemas.uipath.com/workflow/integration-service-activities/isactr" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:uga="clr-namespace:UiPath.GSuite.Activities;assembly=UiPath.GSuite.Activities" xmlns:ugas="clr-namespace:UiPath.GSuite.Activities.Sheets;assembly=UiPath.GSuite.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uiascb="clr-namespace:UiPath.IntegrationService.Activities.SWEntities.C9ECBD479FF_v2_sub_generateChatCompletion_Create.Bundle;assembly=C9ECBD479FF_v2_sub_g.edMlukCcMP1kT6sp2bCLe71" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_FilePath" Type="InArgument(x:String)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>ReturnProcessing_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models.FilterBuilder</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Helpers.TypeDetailsCustomization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Activities</x:String>
+      <x:String>UiPath.Platform.Activities</x:String>
+      <x:String>UiPath.IntegrationService.Activities.SWEntities.C9ECBD479FF_v2_sub_generateChatCompletion_Create.Bundle</x:String>
+      <x:String>UiPath.GSuite.Activities.Sheets</x:String>
+      <x:String>UiPath.GSuite.Activities.Sheets.Enums</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Shared.Activities.ConnectionService.Contracts</x:String>
+      <x:String>UiPath.GSuite.Activities</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Activities.Runtime.Collections</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.GSuite.Activities.Drive.Enums</x:String>
+      <x:String>UiPath.Shared.Activities.Utils</x:String>
+      <x:String>UiPath.GSuite.Drive.Models</x:String>
+      <x:String>UiPath.GSuite.Activities.Models</x:String>
+      <x:String>UiPath.GSuite.Activities.Contracts</x:String>
+      <x:String>UiPath.GSuite.Activities.Docs</x:String>
+      <x:String>UiPath.GSuite.Activities.Docs.Enums</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>UiPath.IntegrationService.Activities.Runtime</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>C9ECBD479FF_v2_sub_g.edMlukCcMP1kT6sp2bCLe71</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.AppleNumbers.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.StudioWeb.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.PDF.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.IntelligentOCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.DocumentUnderstanding.ML.Activities</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>Studio.Generated.TypedDataTable1</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.AsyncEnumerable</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>UiPath.GSuite</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldExpandAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence DisplayName="ReturnProcessing" sap:VirtualizedContainerService.HintSize="1103,11592" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataRow" Name="matchedReturn" />
+      <Variable x:TypeArguments="x:String" Name="newFilePath" />
+      <Variable x:TypeArguments="x:String" Name="jsonText" />
+      <Variable x:TypeArguments="njl:JObject" Name="jsonObject" />
+      <Variable x:TypeArguments="x:String" Name="returnID" />
+      <Variable x:TypeArguments="sd:DataTable" Name="returns" />
+      <Variable x:TypeArguments="sd:DataTable" Name="orders" />
+      <Variable x:TypeArguments="x:String" Name="orderID" />
+      <Variable x:TypeArguments="sd:DataRow" Name="matchedOrder" />
+      <Variable x:TypeArguments="x:Boolean" Name="itemMatched" />
+      <Variable x:TypeArguments="njl:JArray" Name="orderItemsArray" />
+      <Variable x:TypeArguments="x:String" Name="returnStatus" />
+      <Variable x:TypeArguments="x:Int32" Name="matchedReturnSheetIndex" />
+      <Variable x:TypeArguments="x:String" Name="aiResponseText" />
+      <Variable x:TypeArguments="njl:JObject" Name="aiResponseJson" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,1619" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,1003" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,943" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_1" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+            <ugas:GoogleSheetsApplicationScope.Body>
+              <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,632" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_1" Text="[String.Format(&quot;[{0}] [INFO] Accessing Google Spreadsheet: returns.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+                  <uga:ReadRange ContinueOnError="{x:Null}" Range="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" DisplayName="Read Range" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,247" sap2010:WorkflowViewState.IdRef="ReadRange_1" IncludeHeaders="True" Result="[returns]" SheetName="returns" />
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_2" Text="[String.Format(&quot;[{0}] [SUCCESS] Successfully retrieved data from sheet: returns&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+                </Sequence>
+              </ActivityAction>
+            </ugas:GoogleSheetsApplicationScope.Body>
+            <ugas:GoogleSheetsApplicationScope.CredentialID>
+              <InArgument x:TypeArguments="x:String">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ugas:GoogleSheetsApplicationScope.CredentialID>
+            <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+              <InArgument x:TypeArguments="x:String">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ugas:GoogleSheetsApplicationScope.CredentialSecret>
+          </ugas:GoogleSheetsApplicationScope>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718,385" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_6" Text="[String.Format(&quot;[{0}] [ERROR] Failed retrieve data from Google Sheets: returns.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,158" sap2010:WorkflowViewState.IdRef="AppendLine_7" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="718,90" sap2010:WorkflowViewState.IdRef="Sequence_6">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="TryCatch_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,1003" sap2010:WorkflowViewState.IdRef="Sequence_7">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,943" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_2" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+            <ugas:GoogleSheetsApplicationScope.Body>
+              <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,632" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_10" Text="[String.Format(&quot;[{0}] [INFO] Accessing Google Spreadsheet: orders.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+                  <uga:ReadRange ContinueOnError="{x:Null}" Range="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" DisplayName="Read Range" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,247" sap2010:WorkflowViewState.IdRef="ReadRange_5" IncludeHeaders="True" Result="[orders]" SheetName="orders" />
+                  <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_11" Text="[String.Format(&quot;[{0}] [SUCCESS] Successfully retrieved data from sheet: orders&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+                </Sequence>
+              </ActivityAction>
+            </ugas:GoogleSheetsApplicationScope.Body>
+            <ugas:GoogleSheetsApplicationScope.CredentialID>
+              <InArgument x:TypeArguments="x:String">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ugas:GoogleSheetsApplicationScope.CredentialID>
+            <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+              <InArgument x:TypeArguments="x:String">
+                <Literal x:TypeArguments="x:String" Value="" />
+              </InArgument>
+            </ugas:GoogleSheetsApplicationScope.CredentialSecret>
+          </ugas:GoogleSheetsApplicationScope>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718,385" sap2010:WorkflowViewState.IdRef="Sequence_8">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_9" Text="[String.Format(&quot;[{0}] [ERROR] Failed retrieve data from Google Sheets: orders.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;))]" UseDefaultEncoding="False" />
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,158" sap2010:WorkflowViewState.IdRef="AppendLine_12" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="718,90" sap2010:WorkflowViewState.IdRef="Sequence_9">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <Assign sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[newFilePath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine("Stocker\Processing\Returns", System.IO.Path.GetFileName(in_FilePath))]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <ui:MoveFile ContinueOnError="{x:Null}" DestinationResource="{x:Null}" PathResource="{x:Null}" Destination="[newFilePath]" DisplayName="Move File" sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="MoveFile_2" Path="[in_FilePath]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MoveFile>
+    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="AppendLine_13" Text="[String.Format(&quot;[{0}] [INFO] Starting return processing. Return ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), Path.GetFileNameWithoutExtension(System.IO.Path.GetFileName(newFilePath)))]" UseDefaultEncoding="False">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:AppendLine>
+    <ui:ReadTextFile File="{x:Null}" Content="[jsonText]" DisplayName="Read Text File" FileName="[newFilePath]" sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="ReadTextFile_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ReadTextFile>
+    <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[jsonObject]" JsonString="[jsonText]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:DeserializeJson>
+    <Assign sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="Assign_4">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[returnID]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[jsonObject("returnId").ToString()]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="Assign_6">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[orderID]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[jsonObject("orderId").ToString()]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="Assign_5">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataRow">[matchedReturn]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataRow">[returns.Rows.Cast(Of System.Data.DataRow)().FirstOrDefault(Function(row) row("ReturnID").ToString().Equals(returnID, StringComparison.OrdinalIgnoreCase))]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="Assign_11">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Int32">[matchedReturnSheetIndex]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Int32">[returns.AsEnumerable().ToList().FindIndex(Function(r) r("ReturnID").ToString().Trim().Equals(returnID, StringComparison.OrdinalIgnoreCase))]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="Assign_7">
+      <Assign.To>
+        <OutArgument x:TypeArguments="sd:DataRow">[matchedOrder]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="sd:DataRow">[orders.Rows.Cast(Of System.Data.DataRow)().FirstOrDefault(Function(row) row("OrderID").ToString().Equals(orderID, StringComparison.OrdinalIgnoreCase))]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="Assign_9">
+      <Assign.To>
+        <OutArgument x:TypeArguments="njl:JArray">[orderItemsArray]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="njl:JArray" xml:space="preserve">[If(TypeOf matchedOrder("Items") Is String, 
+   Newtonsoft.Json.Linq.JArray.Parse(matchedOrder("Items").ToString()), 
+   CType(matchedOrder("Items"), Newtonsoft.Json.Linq.JArray))]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="Assign_8">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[itemMatched]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean" xml:space="preserve">[CType(jsonObject("returnedItems"), Newtonsoft.Json.Linq.JArray).All(
+    Function(jsonItem) orderItemsArray.Any(
+        Function(orderItem) Newtonsoft.Json.Linq.JToken.DeepEquals(jsonItem, orderItem)
+    )
+)]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <Assign sap:VirtualizedContainerService.HintSize="720,57" sap2010:WorkflowViewState.IdRef="Assign_10">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[returnStatus]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[matchedReturn("Status").ToString()]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <If Condition="[matchedOrder Is Nothing]" sap:VirtualizedContainerService.HintSize="720,1228" sap2010:WorkflowViewState.IdRef="If_2">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,1065" sap2010:WorkflowViewState.IdRef="Sequence_18">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="452,167" sap2010:WorkflowViewState.IdRef="AppendLine_19" Text="[String.Format(&quot;[{0}] [WARNING] Order not found in Google SpreadSheet: orders. Order ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), orderID)]" UseDefaultEncoding="False" />
+          <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="452,724" sap2010:WorkflowViewState.IdRef="TryCatch_5">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <TryCatch.Try>
+              <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="450,108" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_5" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+                  <ugas:GoogleSheetsApplicationScope.Body>
+                    <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,837" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_27" Text="[String.Format(&quot;[{0}] [INFO] Updating return status in Google Spreadsheet: returns. Return ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                        <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;J&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_3" IsInsideBatchUpdateScope="False" SheetName="returns" Value="Failed" />
+                        <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;I&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_6" IsInsideBatchUpdateScope="False" SheetName="returns" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_28" Text="[String.Format(&quot;[{0}] [SUCCESS] Return status updated in Google Spreadsheet: returns. Return ID: {1}. Status: Failed&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                      </Sequence>
+                    </ActivityAction>
+                  </ugas:GoogleSheetsApplicationScope.Body>
+                  <ugas:GoogleSheetsApplicationScope.CredentialID>
+                    <InArgument x:TypeArguments="x:String">
+                      <Literal x:TypeArguments="x:String" Value="" />
+                    </InArgument>
+                  </ugas:GoogleSheetsApplicationScope.CredentialID>
+                  <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                    <InArgument x:TypeArguments="x:String">
+                      <Literal x:TypeArguments="x:String" Value="" />
+                    </InArgument>
+                  </ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ugas:GoogleSheetsApplicationScope>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_5">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="450,385" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_29" Text="[String.Format(&quot;[{0}] [ERROR] Failed to update return status Google Spreadsheet: returns. Return ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,158" sap2010:WorkflowViewState.IdRef="AppendLine_30" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+            <TryCatch.Finally>
+              <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </TryCatch.Finally>
+          </TryCatch>
+          <Throw Exception="[New BusinessRuleException(&quot;No order record found in Google Spreadsheet: orders.&quot;)]" sap:VirtualizedContainerService.HintSize="452,114" sap2010:WorkflowViewState.IdRef="Throw_3" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[matchedReturn Is Nothing]" sap:VirtualizedContainerService.HintSize="720,659" sap2010:WorkflowViewState.IdRef="If_3">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,398" sap2010:WorkflowViewState.IdRef="Sequence_20">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_20" Text="[String.Format(&quot;[{0}] [WARNING] Return not found in Google SpreadSheet: returns. Order ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+          <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="TryCatch_6">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <TryCatch.Try>
+              <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,1208" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,1148" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_6" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+                  <ugas:GoogleSheetsApplicationScope.Body>
+                    <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,837" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_31" Text="[String.Format(&quot;[{0}] [INFO] Updating return status in Google Spreadsheet: returns. Return ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                        <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;J&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_4" IsInsideBatchUpdateScope="False" SheetName="returns" Value="Failed" />
+                        <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;I&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_7" IsInsideBatchUpdateScope="False" SheetName="returns" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_32" Text="[String.Format(&quot;[{0}] [SUCCESS] Return status updated in Google Spreadsheet: returns. Return ID: {1}. Status: Failed&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                      </Sequence>
+                    </ActivityAction>
+                  </ugas:GoogleSheetsApplicationScope.Body>
+                  <ugas:GoogleSheetsApplicationScope.CredentialID>
+                    <InArgument x:TypeArguments="x:String">
+                      <Literal x:TypeArguments="x:String" Value="" />
+                    </InArgument>
+                  </ugas:GoogleSheetsApplicationScope.CredentialID>
+                  <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                    <InArgument x:TypeArguments="x:String">
+                      <Literal x:TypeArguments="x:String" Value="" />
+                    </InArgument>
+                  </ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                </ugas:GoogleSheetsApplicationScope>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_6">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718,385" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_33" Text="[String.Format(&quot;[{0}] [ERROR] Failed to update return status Google Spreadsheet: returns. Return ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,158" sap2010:WorkflowViewState.IdRef="AppendLine_34" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+            <TryCatch.Finally>
+              <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="718,90" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </TryCatch.Finally>
+          </TryCatch>
+          <Throw Exception="[New BusinessRuleException(&quot;No return record found in Google Spreadsheet: returns.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_4" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_21">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <If Condition="[Not itemMatched]" sap:VirtualizedContainerService.HintSize="720,561" sap2010:WorkflowViewState.IdRef="If_4">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,398" sap2010:WorkflowViewState.IdRef="Sequence_22">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_21" Text="[String.Format(&quot;[{0}] [WARNING] Returned item is not included in the respective order: returns. Return ID: {1} | Order ID: {2}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID, orderID)]" UseDefaultEncoding="False" />
+          <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="TryCatch_7">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <TryCatch.Try>
+              <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,1208" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,1148" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_7" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+                  <ugas:GoogleSheetsApplicationScope.Body>
+                    <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+                      </ActivityAction.Argument>
+                      <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,837" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_35" Text="[String.Format(&quot;[{0}] [INFO] Updating return status in Google Spreadsheet: returns. Return ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                        <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;J&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_5" IsInsideBatchUpdateScope="False" SheetName="returns" Value="Failed" />
+                        <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;I&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_8" IsInsideBatchUpdateScope="False" SheetName="returns" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
+                        <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_36" Text="[String.Format(&quot;[{0}] [SUCCESS] Return status updated in Google Spreadsheet: returns. Return ID: {1}. Status: Failed&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                      </Sequence>
+                    </ActivityAction>
+                  </ugas:GoogleSheetsApplicationScope.Body>
+                  <ugas:GoogleSheetsApplicationScope.CredentialID>
+                    <InArgument x:TypeArguments="x:String">
+                      <Literal x:TypeArguments="x:String" Value="" />
+                    </InArgument>
+                  </ugas:GoogleSheetsApplicationScope.CredentialID>
+                  <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                    <InArgument x:TypeArguments="x:String">
+                      <Literal x:TypeArguments="x:String" Value="" />
+                    </InArgument>
+                  </ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                </ugas:GoogleSheetsApplicationScope>
+              </Sequence>
+            </TryCatch.Try>
+            <TryCatch.Catches>
+              <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_7">
+                <ActivityAction x:TypeArguments="s:Exception">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718,385" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_37" Text="[String.Format(&quot;[{0}] [ERROR] Failed to update return status Google Spreadsheet: returns. Return ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,158" sap2010:WorkflowViewState.IdRef="AppendLine_38" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+                  </Sequence>
+                </ActivityAction>
+              </Catch>
+            </TryCatch.Catches>
+            <TryCatch.Finally>
+              <Sequence DisplayName="Finally" sap:VirtualizedContainerService.HintSize="718,90" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </Sequence>
+            </TryCatch.Finally>
+          </TryCatch>
+          <Throw Exception="[New BusinessRuleException(&quot;Returned item and ordered item mismatched.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_5" />
+        </Sequence>
+      </If.Then>
+    </If>
+    <If Condition="[Not returnStatus.Equals(&quot;Pending&quot;, StringComparison.OrdinalIgnoreCase)]" sap:VirtualizedContainerService.HintSize="720,602" sap2010:WorkflowViewState.IdRef="If_5">
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,341" sap2010:WorkflowViewState.IdRef="Sequence_24">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="416,167" sap2010:WorkflowViewState.IdRef="AppendLine_22" Text="[String.Format(&quot;[{0}] [WARNING] Return request is already processed. Return ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+          <Throw Exception="[New BusinessRuleException(&quot;Completed return.&quot;)]" sap:VirtualizedContainerService.HintSize="416,114" sap2010:WorkflowViewState.IdRef="Throw_6" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_25">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="720,167" sap2010:WorkflowViewState.IdRef="AppendLine_14" Text="[String.Format(&quot;[{0}] [INFO] Performing context grounding. Return ID: {1} | Order ID: {2} | Reason: {3}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID, orderID, jsonObject(&quot;returnReason&quot;).ToString())]" UseDefaultEncoding="False" />
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,2785" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,889" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="684,829" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="3" RetryInterval="00:00:02">
+            <ui:RetryScope.ActivityBody>
+              <ActivityAction>
+                <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="450,631" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <isactr:ConnectorActivity Configuration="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" ConnectionId="4a2def0e-4418-454a-aaf1-8c9ecbd479ff" DisplayName="Connector activity" sap:VirtualizedContainerService.HintSize="416,571" sap2010:WorkflowViewState.IdRef="ConnectorActivity_1" UiPathActivityTypeId="aba52a00-4c05-318d-8f99-5ad924b2f277">
+                    <isactr:ConnectorActivity.FieldObjects>
+                      <isactr:FieldObject Name="prompt" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:String" xml:space="preserve">[String.Format("Evaluate this return request using the retrieved policy.
+
+Return ID: {0}
+Order ID: {1}
+Purchase Date: {2}
+Return Date: {3}
+Product: {4}
+Return Reason: {5}
+
+Determine the return eligibility and provide the required JSON response.", returnID, orderID, jsonObject("orderDate"), jsonObject("returnDate"), jsonObject("returnedItems"), jsonObject("returnReason"))]</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="isPIIEnabled" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Boolean">False</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="isFilterPIIEnabled" Type="FieldArgument" />
+                      <isactr:FieldObject Name="languageCode" Type="FieldArgument" />
+                      <isactr:FieldObject Name="piiEntityCategories_array" Type="FieldArgument" />
+                      <isactr:FieldObject Name="confidenceThreshold" Type="FieldArgument" />
+                      <isactr:FieldObject Name="topK" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="contextGrounding" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:String">Existing index</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="_file" Type="FieldArgument" />
+                      <isactr:FieldObject Name="folderKey" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:String">9734f6d5-6418-46c0-a7d7-e8da8d523ea1</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="topP" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Double" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="indexID" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:String">Return_Policy_Index</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="max_tokens" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Int64">1000</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="temperature" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Double">0.1</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="frequency_penalty" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Int64" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="numberOfResults" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Int64">3</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="presence_penalty" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Int64" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="n" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Int64" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="top_p" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:Int64" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="_stop" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:String" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="modelName" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:String">gemini-3.5-flash</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="instruction" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:String" xml:space="preserve">You are Stocker's AI Return Policy Assistant.
+
+Evaluate customer Return requests Using ONLY the retrieved company Return policy.
+
+Check:
+1. Whether the product category Is covered By the policy.
+2. Whether the request Is within the allowed Return period.
+3. Whether the product condition And Return reason meet the policy requirements.
+4. Whether administrator approval Or physical inspection Is required.
+
+Rules:
+- Never invent policies Or assume missing information.
+- If policy information Is missing, unclear, Or conflicting, choose ADMIN_REVIEW.
+- Defective products requiring inspection must be sent For administrator review.
+- Do Not modify inventory Or claim that a refund has been issued.
+- An eligible Return Is Not automatically approved If further verification Is required.
+
+Return ONLY valid JSON:
+
+{
+  'decision': 'ELIGIBLE | INELIGIBLE | ADMIN_REVIEW',
+  'reason': 'Short explanation',
+  'requiresAdminApproval': False,
+  'returnPeriodDays': 14,
+  'policyEvidence': 'Relevant policy statement'
+}
+
+Use null For unknown values.
+
+ELIGIBLE = Meets all policy requirements.
+INELIGIBLE = Clearly violates the policy.
+ADMIN_REVIEW = Missing information, uncertainty, Or further verification required.</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="Xminus_signElementsminus_signServiceminus_signProfile" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <InArgument x:TypeArguments="x:String">high-capacity</InArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="out_text" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <OutArgument x:TypeArguments="x:String">[aiResponseText]</OutArgument>
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="out_maskedText" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <OutArgument x:TypeArguments="x:String" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="Jit_v2_sub_generateChatCompletion" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <OutArgument x:TypeArguments="uiascb:v2_sub_generateChatCompletion_Create" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                      <isactr:FieldObject Name="out_contextGroundingCitationsString" Type="FieldArgument">
+                        <isactr:FieldObject.Value>
+                          <OutArgument x:TypeArguments="x:String" />
+                        </isactr:FieldObject.Value>
+                      </isactr:FieldObject>
+                    </isactr:ConnectorActivity.FieldObjects>
+                  </isactr:ConnectorActivity>
+                </Sequence>
+              </ActivityAction>
+            </ui:RetryScope.ActivityBody>
+            <ui:RetryScope.Condition>
+              <ActivityFunc x:TypeArguments="x:Boolean" />
+            </ui:RetryScope.Condition>
+          </ui:RetryScope>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_3">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718,1665" sap2010:WorkflowViewState.IdRef="Sequence_12">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_15" Text="[String.Format(&quot;[{0}] [ERROR] Failed to perform context grounding. Return ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_16" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+              <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,1157" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_3" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+                <ugas:GoogleSheetsApplicationScope.Body>
+                  <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,837" sap2010:WorkflowViewState.IdRef="Sequence_28">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_23" Text="[String.Format(&quot;[{0}] [INFO] Updating return status in Google Spreadsheet: returns. Return ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                      <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;J&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_1" IsInsideBatchUpdateScope="False" SheetName="returns" Value="Failed" />
+                      <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;I&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_10" IsInsideBatchUpdateScope="False" SheetName="returns" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
+                      <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_24" Text="[String.Format(&quot;[{0}] [SUCCESS] Return status updated in Google Spreadsheet: returns. Return ID: {1}. Status: Failed&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                    </Sequence>
+                  </ActivityAction>
+                </ugas:GoogleSheetsApplicationScope.Body>
+                <ugas:GoogleSheetsApplicationScope.CredentialID>
+                  <InArgument x:TypeArguments="x:String">
+                    <Literal x:TypeArguments="x:String" Value="" />
+                  </InArgument>
+                </ugas:GoogleSheetsApplicationScope.CredentialID>
+                <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                  <InArgument x:TypeArguments="x:String">
+                    <Literal x:TypeArguments="x:String" Value="" />
+                  </InArgument>
+                </ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ugas:GoogleSheetsApplicationScope>
+              <Throw Exception="[New BusinessRuleException(&quot;Failed to perform context grounding&quot;)]" sap:VirtualizedContainerService.HintSize="684,114" sap2010:WorkflowViewState.IdRef="Throw_1" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="720,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_2" JsonObject="[aiResponseJson]" JsonString="[aiResponseText]" />
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,2382" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence DisplayName="Try" sap:VirtualizedContainerService.HintSize="718,486" sap2010:WorkflowViewState.IdRef="Sequence_13">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="684,426" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="3" RetryInterval="00:00:02">
+            <ui:RetryScope.ActivityBody>
+              <ActivityAction>
+                <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="450,228" sap2010:WorkflowViewState.IdRef="Sequence_16">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="StockAdjustment - Invoke Workflow File (StockAdjustment.xaml)" sap:VirtualizedContainerService.HintSize="416,168" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="StockAdjustment.xaml">
+                    <ui:InvokeWorkflowFile.Arguments>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_ApprovalRejectionReason">[aiResponseJson("reason").ToString()]</InArgument>
+                      <InArgument x:TypeArguments="njl:JArray" x:Key="in_ReplacementItems">[CType(jsonObject("replacementItems"), Newtonsoft.Json.Linq.JArray)]</InArgument>
+                      <InArgument x:TypeArguments="njl:JArray" x:Key="in_ReturnedItems">[CType(jsonObject("returnedItems"), Newtonsoft.Json.Linq.JArray)]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_ReturnCategory">[jsonObject("category").ToString()]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_ReturnID">[returnID]</InArgument>
+                      <InArgument x:TypeArguments="x:String" x:Key="in_ReturnDecision">[aiResponseJson("decision").ToString()]</InArgument>
+                    </ui:InvokeWorkflowFile.Arguments>
+                  </ui:InvokeWorkflowFile>
+                </Sequence>
+              </ActivityAction>
+            </ui:RetryScope.ActivityBody>
+            <ui:RetryScope.Condition>
+              <ActivityFunc x:TypeArguments="x:Boolean" />
+            </ui:RetryScope.Condition>
+          </ui:RetryScope>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_4">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Catch" sap:VirtualizedContainerService.HintSize="718,1665" sap2010:WorkflowViewState.IdRef="Sequence_14">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_17" Text="[String.Format(&quot;[{0}] [ERROR] Stock adjustment operation failed. Return ID: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+              <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="684,167" sap2010:WorkflowViewState.IdRef="AppendLine_18" Text="[String.Format(&quot;[{0}] [ERROR] Reason: {1}&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), exception.Message)]" UseDefaultEncoding="False" />
+              <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="684,1157" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_4" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+                <ugas:GoogleSheetsApplicationScope.Body>
+                  <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+                    <ActivityAction.Argument>
+                      <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+                    </ActivityAction.Argument>
+                    <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,837" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                      <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,167" sap2010:WorkflowViewState.IdRef="AppendLine_25" Text="[String.Format(&quot;[{0}] [INFO] Updating return status in Google Spreadsheet: returns. Return ID: {1}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                      <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;J&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_2" IsInsideBatchUpdateScope="False" SheetName="returns" Value="Failed" />
+                      <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;I&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,226" sap2010:WorkflowViewState.IdRef="WriteCell_11" IsInsideBatchUpdateScope="False" SheetName="returns" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
+                      <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="616,158" sap2010:WorkflowViewState.IdRef="AppendLine_26" Text="[String.Format(&quot;[{0}] [SUCCESS] Return status updated in Google Spreadsheet: returns. Return ID: {1}. Status: Failed&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID)]" UseDefaultEncoding="False" />
+                    </Sequence>
+                  </ActivityAction>
+                </ugas:GoogleSheetsApplicationScope.Body>
+                <ugas:GoogleSheetsApplicationScope.CredentialID>
+                  <InArgument x:TypeArguments="x:String">
+                    <Literal x:TypeArguments="x:String" Value="" />
+                  </InArgument>
+                </ugas:GoogleSheetsApplicationScope.CredentialID>
+                <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+                  <InArgument x:TypeArguments="x:String">
+                    <Literal x:TypeArguments="x:String" Value="" />
+                  </InArgument>
+                </ugas:GoogleSheetsApplicationScope.CredentialSecret>
+              </ugas:GoogleSheetsApplicationScope>
+              <Throw Exception="[New BusinessRuleException(&quot;Failed to perform stock adjustment&quot;)]" sap:VirtualizedContainerService.HintSize="684,114" sap2010:WorkflowViewState.IdRef="Throw_2" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+    </TryCatch>
+    <ugas:GoogleSheetsApplicationScope ConnectionAccountName="{x:Null}" ConnectionId="{x:Null}" ContinueOnError="{x:Null}" FileId="{x:Null}" Filename="{x:Null}" ParentFolderId="{x:Null}" ParentFolderPath="{x:Null}" SpreadsheetName="{x:Null}" Timeout="{x:Null}" Account="lamyongqin@gmail.com" Action="UseExisting" Connector="uipath-google-sheets" DisplayName="Use Google Spreadsheet" sap:VirtualizedContainerService.HintSize="720,594" sap2010:WorkflowViewState.IdRef="GoogleSheetsApplicationScope_8" Mode="EnterId" SpreadsheetId="1R7IC0EjNdn4LjTAUI6DOdaAcbeW35b_Z6lHmi7hWCQU" UseConnectionService="False" UserEmail="lamyongqin@gmail.com">
+      <ugas:GoogleSheetsApplicationScope.Body>
+        <ActivityAction x:TypeArguments="ugas:IGoogleSheetTarget">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="ugas:IGoogleSheetTarget" Name="Spreadsheet" />
+          </ActivityAction.Argument>
+          <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="650,283" sap2010:WorkflowViewState.IdRef="Sequence_43">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <uga:WriteCell ContinueOnError="{x:Null}" Request="{x:Null}" SpreadsheetId="{x:Null}" AuthScopesInvalid="False" Cell="[&quot;I&quot; + (matchedReturnSheetIndex + 2).ToString()]" DisplayName="Write Cell" GoogleSpreadsheet="[Spreadsheet]" sap:VirtualizedContainerService.HintSize="616,223" sap2010:WorkflowViewState.IdRef="WriteCell_9" IsInsideBatchUpdateScope="False" SheetName="returns" Value="[DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;)]" />
+          </Sequence>
+        </ActivityAction>
+      </ugas:GoogleSheetsApplicationScope.Body>
+      <ugas:GoogleSheetsApplicationScope.CredentialID>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" Value="" />
+        </InArgument>
+      </ugas:GoogleSheetsApplicationScope.CredentialID>
+      <ugas:GoogleSheetsApplicationScope.CredentialSecret>
+        <InArgument x:TypeArguments="x:String">
+          <Literal x:TypeArguments="x:String" Value="" />
+        </InArgument>
+      </ugas:GoogleSheetsApplicationScope.CredentialSecret>
+    </ugas:GoogleSheetsApplicationScope>
+  </Sequence>
+</Activity>

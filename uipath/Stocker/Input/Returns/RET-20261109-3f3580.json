@@ -1,0 +1,29 @@
+{
+  "returnId": "RET-20261109-3f3580",
+  "returnDate": "2026-11-10 12:29:18",
+  "orderId": "ORD-20261109-f20227",
+  "orderDate": "2026-11-10 02:38:57",
+  "category": "Exchange",
+  "returnedItems": [
+	{
+	  "itemID":"CLN-SAN-001",
+	  "quantity":1
+	},
+    {
+      "itemID": "FUR-DSK-002",
+      "quantity": 1
+    }
+  ],
+  "replacementItems": [
+	  {
+		  "itemID":"CLN-SAN-002",
+		  "quantity":1
+	  },
+	  {
+		  "itemID":"FUR-CHR-001",
+		  "quantity":1
+	  }
+  ],
+  "returnReason": "I dont like this color",
+  "status": "Pending"
+}
