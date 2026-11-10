@@ -317,8 +317,13 @@ function placeOrder() {
         });
 }
 
-// Fetch inventory and populate the table.
+// Load navbar and fetch inventory data when the page is fully loaded.
 document.addEventListener("DOMContentLoaded", function () {
+    fetch('./components/navbar.html')
+        .then(response => response.text())
+        .then(data => {
+            document.getElementById('navbar-placeholder').innerHTML = data;
+        });
     fetchInventory();
 });
 

@@ -115,7 +115,7 @@
       <AssemblyReference>C9ECBD479FF_v2_sub_g.edMlukCcMP1kT6sp2bCLe71</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Main" sap:VirtualizedContainerService.HintSize="1103,4348" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="Main" sap:VirtualizedContainerService.HintSize="1103,4354" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="scg:List(si:FileSystemWatcher)" Default="[New List(Of FileSystemWatcher)]" Name="watchers" />
       <Variable x:TypeArguments="scc:ConcurrentQueue(x:String)" Default="[New ConcurrentQueue(Of String)]" Name="detectedFiles" />
@@ -126,7 +126,7 @@
         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
-    <ui:InvokeCode ContinueOnError="{x:Null}" Code="' PO folder watcher&#xA;Dim poWatcher As New FileSystemWatcher()&#xA;poWatcher.Path = &quot;Stocker\Input\PO&quot;&#xA;poWatcher.Filter = &quot;*.pdf&quot;&#xA;poWatcher.IncludeSubdirectories = False&#xA;poWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler poWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler poWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;poWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(poWatcher)&#xA;&#xA;&#xA;' Orders folder watcher&#xA;Dim ordersWatcher As New FileSystemWatcher()&#xA;ordersWatcher.Path = &quot;Stocker\Input\Orders&quot;&#xA;ordersWatcher.Filter = &quot;*.json&quot;&#xA;ordersWatcher.IncludeSubdirectories = False&#xA;ordersWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler ordersWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler ordersWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;ordersWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(ordersWatcher)&#xA;&#xA;&#xA;' Returns folder watcher&#xA;Dim returnsWatcher As New FileSystemWatcher()&#xA;returnsWatcher.Path = &quot;Stocker\Input\Returns&quot;&#xA;returnsWatcher.Filter = &quot;*.*&quot;&#xA;returnsWatcher.IncludeSubdirectories = False&#xA;returnsWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler returnsWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler returnsWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;returnsWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(returnsWatcher)&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="673,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+    <ui:InvokeCode ContinueOnError="{x:Null}" Code="' PO folder watcher&#xA;Dim poWatcher As New FileSystemWatcher()&#xA;poWatcher.Path = &quot;Stocker\Input\PO&quot;&#xA;poWatcher.Filter = &quot;*.pdf&quot;&#xA;poWatcher.IncludeSubdirectories = False&#xA;poWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler poWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler poWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;poWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(poWatcher)&#xA;&#xA;&#xA;' Orders folder watcher&#xA;Dim ordersWatcher As New FileSystemWatcher()&#xA;ordersWatcher.Path = &quot;Stocker\Input\Orders&quot;&#xA;ordersWatcher.Filter = &quot;*.json&quot;&#xA;ordersWatcher.IncludeSubdirectories = False&#xA;ordersWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler ordersWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler ordersWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;ordersWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(ordersWatcher)&#xA;&#xA;&#xA;' Returns folder watcher&#xA;Dim returnsWatcher As New FileSystemWatcher()&#xA;returnsWatcher.Path = &quot;Stocker\Input\Returns&quot;&#xA;returnsWatcher.Filter = &quot;*.json&quot;&#xA;returnsWatcher.IncludeSubdirectories = False&#xA;returnsWatcher.NotifyFilter = NotifyFilters.FileName&#xA;AddHandler returnsWatcher.Created,&#xA;    Sub(sender As Object, e As FileSystemEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;AddHandler returnsWatcher.Renamed,&#xA;    Sub(sender As Object, e As RenamedEventArgs)&#xA;        in_DetectedFiles.Enqueue(e.FullPath)&#xA;    End Sub&#xA;returnsWatcher.EnableRaisingEvents = True&#xA;in_Watchers.Add(returnsWatcher)&#xA;" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="673,403" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
       <ui:InvokeCode.Arguments>
         <InArgument x:TypeArguments="scc:ConcurrentQueue(x:String)" x:Key="in_DetectedFiles">[detectedFiles]</InArgument>
         <InArgument x:TypeArguments="scg:List(si:FileSystemWatcher)" x:Key="in_Watchers">[watchers]</InArgument>
@@ -237,9 +237,9 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:ForEachFileX>
-    <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While" sap:VirtualizedContainerService.HintSize="673,2014" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
+    <ui:InterruptibleWhile CurrentIndex="{x:Null}" Condition="True" DisplayName="While" sap:VirtualizedContainerService.HintSize="673,2020" sap2010:WorkflowViewState.IdRef="InterruptibleWhile_1">
       <ui:InterruptibleWhile.Body>
-        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="671,1892" sap2010:WorkflowViewState.IdRef="Sequence_7">
+        <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="671,1898" sap2010:WorkflowViewState.IdRef="Sequence_7">
           <Sequence.Variables>
             <Variable x:TypeArguments="x:Boolean" Name="hasFile" />
           </Sequence.Variables>
@@ -317,7 +317,7 @@
               </Sequence>
             </If.Then>
           </If>
-          <ui:IfElseIfV2 Condition="[filePath.StartsWith(&quot;Stocker\Input\Orders\&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Else If" sap:VirtualizedContainerService.HintSize="637,887" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1">
+          <ui:IfElseIfV2 Condition="[filePath.StartsWith(&quot;Stocker\Input\Orders\&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="Else If" sap:VirtualizedContainerService.HintSize="637,893" sap2010:WorkflowViewState.IdRef="IfElseIfV2_1">
             <ui:IfElseIfV2.Else>
               <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="635,25" sap2010:WorkflowViewState.IdRef="Sequence_21">
                 <sap:WorkflowViewStateService.ViewState>

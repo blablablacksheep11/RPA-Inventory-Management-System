@@ -1,0 +1,20 @@
+{
+  "returnId": "RET-20261110-66f648",
+  "returnDate": "2026-11-11 02:07:23",
+  "orderId": "ORD-20261110-a00af6",
+  "category": "Exchange",
+  "returnedItems": [
+    {
+      "itemID": "CLN-SAN-002",
+      "quantity": 1
+    }
+  ],
+  "replacementItems": [
+    {
+      "itemID": "CLN-SAN-001",
+      "quantity": 1
+    }
+  ],
+  "returnReason": "sizing issue",
+  "status": "Pending"
+}

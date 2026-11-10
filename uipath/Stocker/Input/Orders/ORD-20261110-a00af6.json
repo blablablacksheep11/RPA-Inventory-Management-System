@@ -1,0 +1,19 @@
+{
+  "orderId": "ORD-20261110-a00af6",
+  "orderDate": "2026-11-11 01:38:10",
+  "items": [
+    {
+      "itemID": "STA-PAP-001",
+      "quantity": 1
+    },
+    {
+      "itemID": "STA-PAP-002",
+      "quantity": 1
+    },
+    {
+      "itemID": "CLN-SAN-002",
+      "quantity": 1
+    }
+  ],
+  "status": "Pending"
+}
