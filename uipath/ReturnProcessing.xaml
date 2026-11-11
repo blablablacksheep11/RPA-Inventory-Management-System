@@ -151,7 +151,7 @@
       <x:Boolean x:Key="ShouldCollapseAll">False</x:Boolean>
     </scg:Dictionary>
   </sap:WorkflowViewStateService.ViewState>
-  <Sequence DisplayName="ReturnProcessing" sap:VirtualizedContainerService.HintSize="1103,11548" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence DisplayName="ReturnProcessing" sap:VirtualizedContainerService.HintSize="1103,11408" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="sd:DataRow" Name="matchedReturn" />
       <Variable x:TypeArguments="x:String" Name="newFilePath" />
@@ -794,7 +794,7 @@
       </If.Else>
     </If>
     <ui:AppendLine File="{x:Null}" DisplayName="Append Line" FileName="log.txt" sap:VirtualizedContainerService.HintSize="720,167" sap2010:WorkflowViewState.IdRef="AppendLine_14" Text="[String.Format(&quot;[{0}] [INFO] Performing context grounding. Return ID: {1} | Order ID: {2} | Reason: {3}.&quot;, DateTime.Now.ToString(&quot;yyyy-MM-dd HH:mm:ss&quot;), returnID, orderID, jsonObject(&quot;returnReason&quot;).ToString())]" UseDefaultEncoding="False" />
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,2978" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,2908" sap2010:WorkflowViewState.IdRef="TryCatch_3">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -830,7 +830,7 @@ Return Date: {3}
 Product: {4}
 Return Reason: {5}
 
-Determine the return eligibility and provide the required JSON response.", returnID, orderID, jsonObject("orderDate"), jsonObject("returnDate"), jsonObject("returnedItems"), jsonObject("returnReason"))]</InArgument>
+Determine the return eligibility and provide the required JSON response.", returnID, orderID, matchedORder("OrderDate"), jsonObject("returnDate"), jsonObject("returnedItems"), jsonObject("returnReason"))]</InArgument>
                         </isactr:FieldObject.Value>
                       </isactr:FieldObject>
                       <isactr:FieldObject Name="isPIIEnabled" Type="FieldArgument">
@@ -1043,7 +1043,7 @@ ADMIN_REVIEW = Missing information, uncertainty, Or further verification require
       </TryCatch.Catches>
     </TryCatch>
     <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="720,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_2" JsonObject="[aiResponseJson]" JsonString="[aiResponseText]" />
-    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,2575" sap2010:WorkflowViewState.IdRef="TryCatch_4">
+    <TryCatch DisplayName="Try Catch" sap:VirtualizedContainerService.HintSize="720,2505" sap2010:WorkflowViewState.IdRef="TryCatch_4">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>

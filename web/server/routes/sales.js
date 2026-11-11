@@ -59,7 +59,7 @@ router.post('/placeOrder', async (req, res) => {
     const orderDate = new Date().toLocaleString("sv-SE", {
         timeZone: "Asia/Kuala_Lumpur",
         hour12: false
-    }).replace(",", "");;
+    }).replace(",", "");
 
     const orderItems = items.map(item => ({
         itemID: item.item_id,

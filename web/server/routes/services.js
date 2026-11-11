@@ -149,7 +149,8 @@ router.post('/submitReturn', async (req, res) => {
         const returnID = generateReturnId();
 
         const requestedAt = new Date().toLocaleString("sv-SE", {
-            timeZone: "Asia/Kuala_Lumpur", hour12: false
+            timeZone: "Asia/Kuala_Lumpur",
+            hour12: false
         }).replace(",", "");
 
         const replacementItemsPayload = replacementItems.map(item => ({
