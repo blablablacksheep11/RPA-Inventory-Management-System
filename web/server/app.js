@@ -30,7 +30,7 @@ app.use('/services', servicesRoutes);
 
 // Serve the home page
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, '../client/home.html'));
+    res.sendFile(path.join(__dirname, '../client/sales.html'));
 });
 
 httpServer.listen(port, () => {
