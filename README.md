@@ -26,7 +26,7 @@ The system integrates a web application, backend services, Google Sheets (throug
 | Data Storage | Google Sheets |
 | Data Integration | SheetDB API |
 | Document Processing | UiPath OCR |
-| Return Policy Evaluation | Gemini API / Context Grounding |
+| Return Policy Evaluation | UiPath Context Grounding |
 | Data Exchange | JSON |
 
 ## System Requirements
@@ -115,6 +115,12 @@ The system uses Google Sheets to store and manage item, inventory, order, and re
 
 ### Step 4: Start the Web Application
 
+Navigate to the `server` directory:
+
+```bash
+cd server
+```
+
 Run the following command from the `web` directory:
 
 ```bash
@@ -200,7 +206,7 @@ Both the web application and UiPath automation project must be available for the
 Open a terminal:
 
 ```bash
-cd RPA-Inventory-Management-System/web
+cd RPA-Inventory-Management-System/web/server
 npm run dev
 ```
 
